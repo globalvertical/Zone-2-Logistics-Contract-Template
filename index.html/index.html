@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国际货运代理服务协议 · International Freight Forwarding Service Agreement</title>
+    <!-- 引入 html2pdf 库用于 PDF 导出 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        /* ===== 全局重置 & 基础 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #e6e9ef;
+            font-family: 'Times New Roman', '宋体', 'SimSun', 'Palatino Linotype', serif;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        
+        .logo-container {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            width: 150px; /* Adjust as needed */
+            z-index: 10;
+        }
+        .logo-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        @media print {
+            .logo-container {
+                top: 20px;
+                left: 20px;
+            }
+        }
+
+        /* ===== 合同主容器 ===== */
+        .contract-wrapper {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            padding: 60px 70px 50px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        /* ===== 打印样式 ===== */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .contract-wrapper {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 40px 50px;
+                max-width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .signature-input {
+                border-bottom: 1px solid #000 !important;
+                background: transparent !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .contract-wrapper {
+                page-break-after: avoid;
+            }
+        }
+
+        /* ===== 工具栏 ===== */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .toolbar button {
+            padding: 10px 28px;
+            font-size: 15px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: #1a2a4a;
+            color: #fff;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        .toolbar button:hover {
+            background: #0f1d33;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+        }
+        .toolbar button.pdf-btn {
+            background: #b22234;
+        }
+        .toolbar button.pdf-btn:hover {
+            background: #8b1a1a;
+        }
+        .toolbar button.word-btn {
+            background: #1856a8;
+        }
+        .toolbar button.word-btn:hover {
+            background: #0e3d7a;
+        }
+        .toolbar button.print-btn {
+            background: #2d6a4f;
+        }
+        .toolbar button.print-btn:hover {
+            background: #1d4a36;
+        }
+
+        /* ===== 合同头部 ===== */
+        .contract-header {
+            text-align: center;
+            border-bottom: 3px double #1a2a4a;
+            padding-bottom: 28px;
+            margin-bottom: 30px;
+        }
+        .contract-header .main-title {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1a2a4a;
+            line-height: 1.3;
+        }
+        .contract-header .main-title-en {
+            font-size: 24px;
+            font-weight: 400;
+            color: #2c3e6b;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+        .contract-header .sub-info {
+            margin-top: 16px;
+            font-size: 15px;
+            color: #2c3e6b;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+        }
+        .contract-header .sub-info span {
+            display: inline-block;
+        }
+        .contract-header .sub-info .label {
+            font-weight: 600;
+            color: #1a2a4a;
+        }
+
+        /* ===== 双方信息 ===== */
+        .parties {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 28px 0 32px;
+            border: 1px solid #d0d5de;
+            border-radius: 6px;
+            padding: 24px 28px;
+            background: #f9fafc;
+        }
+        .party-box {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .party-box .party-label {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a2a4a;
+            border-bottom: 2px solid #1a2a4a;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .party-box .party-label .en {
+            font-weight: 400;
+            font-size: 15px;
+            color: #4a5a7a;
+        }
+        .party-box .field {
+            display: flex;
+            padding: 3px 0;
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+        .party-box .field .label {
+            font-weight: 600;
+            min-width: 100px;
+            color: #2c3e6b;
+        }
+        .party-box .field .value {
+            color: #1a1a1a;
+            border-bottom: 1px dashed #b0b8c8;
+            flex: 1;
+            padding-left: 6px;
+            min-height: 24px;
+        }
+        .party-box .field .value.highlight {
+            font-weight: 600;
+            color: #1a2a4a;
+            border-bottom: 1px solid #1a2a4a;
+        }
+
+        @media (max-width: 700px) {
+            .parties {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 18px;
+            }
+            .contract-wrapper {
+                padding: 25px 18px;
+            }
+            .contract-header .main-title {
+                font-size: 22px;
+            }
+            .contract-header .main-title-en {
+                font-size: 18px;
+            }
+            .contract-header .sub-info {
+                flex-direction: column;
+                gap: 6px;
+                font-size: 13px;
+            }
+            .party-box .field .label {
+                min-width: 70px;
+                font-size: 13px;
+            }
+        }
+
+        /* ===== 条款通用 ===== */
+        .clause {
+            margin: 22px 0 12px;
+            padding-left: 4px;
+        }
+        .clause-head {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1a2a4a;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px 16px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #e2e6ef;
+            padding-bottom: 4px;
+        }
+        .clause-head .en {
+            font-weight: 400;
+            font-size: 15px;
+            color: #4a5a7a;
+        }
+        .clause-body {
+            font-size: 15px;
+            line-height: 1.75;
+            color: #1e1e1e;
+            padding: 6px 0 4px 10px;
+        }
+        .clause-body .zh {
+            margin-bottom: 4px;
+        }
+        .clause-body .en {
+            color: #3a4a6a;
+            font-style: normal;
+            margin-top: 2px;
+        }
+        .clause-body .en-block {
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px dashed #e0e4ee;
+        }
+        .clause-body ul,
+        .clause-body ol {
+            padding-left: 26px;
+            margin: 4px 0 6px;
+        }
+        .clause-body li {
+            margin: 2px 0;
+        }
+        .clause-body .sub-clause {
+            margin: 6px 0 4px 16px;
+        }
+        .clause-body .sub-clause .label {
+            font-weight: 600;
+        }
+
+        /* ===== 章节标题 ===== */
+        .chapter {
+            margin-top: 40px;
+            margin-bottom: 16px;
+            padding: 10px 14px 8px;
+            background: #f0f3f9;
+            border-left: 6px solid #1a2a4a;
+            border-radius: 0 4px 4px 0;
+        }
+        .chapter .ch-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a2a4a;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px 20px;
+        }
+        .chapter .ch-title .en {
+            font-weight: 400;
+            font-size: 20px;
+            color: #3a5a7a;
+        }
+        .chapter .ch-sub {
+            font-size: 16px;
+            color: #3a5a7a;
+            margin-top: 2px;
+        }
+
+        /* ===== 签署区 ===== */
+        .signature-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #1a2a4a;
+        }
+        .signature-section .sig-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a2a4a;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .sig-box {
+            border: 1px solid #d0d5de;
+            border-radius: 6px;
+            padding: 22px 26px 26px;
+            background: #fafbfd;
+        }
+        .sig-box .sig-label {
+            font-weight: 700;
+            font-size: 17px;
+            color: #1a2a4a;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #d0d5de;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+        .sig-box .sig-label .en {
+            font-weight: 400;
+            font-size: 14px;
+            color: #4a5a7a;
+        }
+        .sig-row {
+            display: flex;
+            padding: 8px 0;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+        }
+        .sig-row .lbl {
+            font-weight: 600;
+            min-width: 80px;
+            font-size: 14px;
+            color: #2c3e6b;
+        }
+        .sig-row .lbl-en {
+            font-weight: 400;
+            font-size: 12px;
+            color: #6a7a9a;
+            min-width: 60px;
+        }
+        .sig-row .sig-input {
+            flex: 1;
+            min-width: 120px;
+            border: none;
+            border-bottom: 1.5px solid #a0aabc;
+            background: transparent;
+            font-size: 15px;
+            font-family: 'Times New Roman', serif;
+            padding: 4px 4px 2px;
+            transition: 0.2s;
+            color: #1a1a1a;
+        }
+        .sig-row .sig-input:focus {
+            outline: none;
+            border-bottom-color: #1a2a4a;
+            background: #f4f7ff;
+        }
+        .sig-row .sig-input::placeholder {
+            color: #aab0c0;
+            font-style: italic;
+            font-size: 13px;
+        }
+        .sig-row .sig-placeholder {
+            color: #8a9aaa;
+            font-size: 13px;
+            font-style: italic;
+        }
+        .sig-row .date-fill {
+            font-size: 14px;
+            color: #1a2a4a;
+        }
+
+        @media (max-width: 700px) {
+            .signature-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .sig-box {
+                padding: 18px;
+            }
+            .sig-row .lbl {
+                min-width: 60px;
+                font-size: 13px;
+            }
+        }
+
+        /* ===== 附件列表 ===== */
+        .annex-list {
+            margin: 28px 0 10px;
+            padding: 16px 22px;
+            background: #f5f7fb;
+            border-radius: 6px;
+            border: 1px solid #dce0e8;
+        }
+        .annex-list .annex-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #1a2a4a;
+            margin-bottom: 8px;
+        }
+        .annex-list .annex-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px 24px;
+            font-size: 14px;
+            color: #2c3e6b;
+        }
+        .annex-list .annex-grid .item {
+            padding: 2px 0;
+        }
+        @media (max-width: 500px) {
+            .annex-list .annex-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== 法律声明 ===== */
+        .legal-notice {
+            margin-top: 30px;
+            padding: 16px 20px;
+            background: #f0f3f9;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #2c3e6b;
+            border: 1px solid #dce0e8;
+            line-height: 1.6;
+        }
+        .legal-notice strong {
+            color: #1a2a4a;
+        }
+        .legal-notice .en {
+            color: #4a5a7a;
+            font-style: normal;
+        }
+
+        /* ===== 版权 ===== */
+        .copyright {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid #dce0e8;
+            font-size: 13px;
+            color: #6a7a9a;
+        }
+        .copyright .en {
+            color: #7a8aaa;
+        }
+
+        /* ===== 工具类 ===== */
+        .mt-2 {
+            margin-top: 8px;
+        }
+        .mb-1 {
+            margin-bottom: 4px;
+        }
+        .text-muted {
+            color: #5a6a8a;
+        }
+        .text-sm {
+            font-size: 14px;
+        }
+        .text-xs {
+            font-size: 12px;
+        }
+        .fw-600 {
+            font-weight: 600;
+        }
+        .page-break {
+            border-top: 2px dashed #c0c8d8;
+            margin: 40px 0 30px;
+        }
+
+        /* ===== 加载提示 ===== */
+        .loading-tip {
+            text-align: center;
+            padding: 60px 20px;
+            color: #4a5a7a;
+            font-size: 18px;
+        }
+
+        /* ===== 滚动条美化 ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f2f6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b0baca;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8a9aaa;
+        }
+
+        /* ===== 条款内联样式增强 ===== */
+        .clause-body .en-block {
+            color: #2a3a5a;
+        }
+        .clause-body .zh-block {
+            color: #1a1a1a;
+        }
+        .clause-body .sub-list {
+            padding-left: 30px;
+            list-style-type: lower-alpha;
+        }
+        .clause-body .sub-list-en {
+            padding-left: 30px;
+            list-style-type: lower-alpha;
+            color: #3a4a6a;
+        }
+        .clause-body .indent-2 {
+            padding-left: 20px;
+        }
+
+        /* ===== 响应式微调 ===== */
+        @media (max-width: 480px) {
+            .contract-wrapper {
+                padding: 16px 12px;
+            }
+            .contract-header .main-title {
+                font-size: 18px;
+            }
+            .contract-header .main-title-en {
+                font-size: 14px;
+            }
+            .clause-head {
+                font-size: 16px;
+            }
+            .clause-head .en {
+                font-size: 13px;
+            }
+            .clause-body {
+                font-size: 14px;
+                padding-left: 4px;
+            }
+            .chapter .ch-title {
+                font-size: 19px;
+            }
+            .chapter .ch-title .en {
+                font-size: 15px;
+            }
+            .sig-box .sig-label {
+                font-size: 15px;
+            }
+            .toolbar button {
+                padding: 8px 18px;
+                font-size: 13px;
+            }
+        }
+
+        /* ===== 打印分页 ===== */
+        .print-page-break {
+            page-break-before: always;
+            border-top: 2px dashed #d0d5de;
+            margin: 30px 0 20px;
+            padding-top: 20px;
+        }
+        @media print {
+            .print-page-break {
+                border-top: none;
+                margin: 0;
+                padding-top: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* 确保签名的输入框在打印时显示内容 */
+        @media print {
+            .sig-input {
+                border-bottom: 1px solid #000 !important;
+                background: transparent !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .contract-wrapper {
+                padding: 30px 40px;
+            }
+        }
+
+        /* 高亮公司名称 */
+        .company-name {
+            font-weight: 700;
+            color: #1a2a4a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 工具栏 ===== -->
+    <div class="toolbar no-print" id="toolbar">
+        <button class="pdf-btn" onclick="exportPDF()">📄 导出 PDF</button>
+        <button class="word-btn" onclick="exportWord()">📝 导出 Word</button>
+        <button class="print-btn" onclick="window.print()">🖨️ 打印 / Print</button>
+    </div>
+
+    <!-- ===== 合同容器 ===== -->
+    <div class="contract-wrapper" id="contractContainer">
+        <div class="logo-container">
+            <img src="data:image/png;base64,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" alt="Company Logo" />
+        </div>
+
+
+        <!-- ===== 合同头部 ===== -->
+        <div class="contract-header">
+            <div class="main-title">国际货运代理服务协议</div>
+            <div class="main-title-en">INTERNATIONAL FREIGHT FORWARDING SERVICE AGREEMENT</div>
+            <div class="sub-info">
+                <span><span class="label">合同编号 / Contract No.</span> ______________</span>
+                <span><span class="label">签订日期 / Date</span> ______________</span>
+                <span><span class="label">签订地点 / Place of Execution</span> 中华人民共和国 / People's Republic of China</span>
+            </div>
+        </div>
+
+        <!-- ===== 双方信息 ===== -->
+        <div class="parties">
+            <!-- 甲方 -->
+            <div class="party-box">
+                <div class="party-label">
+                    甲方（委托人 / 托运人）
+                    <span class="en">Party A (Principal / Shipper)</span>
+                </div>
+                <div class="field"><span class="label">公司名称 / Company Name</span><span class="value highlight">_________________________</span></div>
+                <div class="field"><span class="label">注册地址 / Registered Address</span><span class="value">_________________________</span></div>
+                <div class="field"><span class="label">统一社会信用代码 / Business Reg. No.</span><span class="value">_________________________</span></div>
+                <div class="field"><span class="label">联系人 / Authorized Contact</span><span class="value">_________________________</span></div>
+                <div class="field"><span class="label">电话 / Telephone</span><span class="value">_________________________</span></div>
+                <div class="field"><span class="label">邮箱 / Email</span><span class="value">_________________________</span></div>
+            </div>
+            <!-- 乙方 -->
+            <div class="party-box">
+                <div class="party-label">
+                    乙方（国际货运代理人）
+                    <span class="en">Party B (Freight Forwarder)</span>
+                </div>
+                <div class="field"><span class="label">公司名称 / Company Name</span><span class="value highlight" style="font-weight:700;color:#1a2a4a;">Changsha GlobalVertical Supply Chain Management Co., Ltd.</span></div>
+                <div class="field"><span class="label">中文名称</span><span class="value highlight" style="font-weight:700;color:#1a2a4a;">长沙市环球沃客供应链管理有限公司</span></div>
+                <div class="field"><span class="label">注册地址 / Address</span><span class="value" style="font-size:13px;">Room 1302, Block B, Wanda Plaza, Xiangjiang Middle Road, Kaifu District, Changsha, Hunan, China</span></div>
+                <div class="field"><span class="label">邮箱 / Email</span><span class="value">services@global-vertical.com</span></div>
+                <div class="field"><span class="label">电话 / Telephone</span><span class="value">+86 17307335486</span></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!--                     合同正文（由 JavaScript 生成）              -->
+        <!-- ============================================================ -->
+        <div id="contractBody"></div>
+
+        <!-- ============================================================ -->
+        <!--                     签署区                                    -->
+        <!-- ============================================================ -->
+        <div class="signature-section" id="signatureSection">
+            <div class="sig-title">合同签署页 · SIGNATURE PAGE</div>
+
+            <div style="text-align:center;margin-bottom:20px;font-size:15px;color:#2c3e6b;line-height:1.6;">
+                <div>双方确认：已认真阅读本合同全部条款；充分理解各项权利、义务及法律责任；对本合同所有条款不存在重大误解、欺诈、胁迫或显失公平情形。</div>
+                <div style="margin-top:4px;font-style:italic;color:#4a5a7a;">Both Parties confirm that they have carefully read all terms of this Agreement, fully understand their respective rights, obligations and legal liabilities, and that there is no material misunderstanding, fraud, duress or manifest unfairness with respect to any provision.</div>
+                <div style="margin-top:8px;font-weight:600;">双方确认：本合同系双方真实意思表示，同意严格按照本合同约定履行各自义务。</div>
+                <div style="font-style:italic;color:#4a5a7a;">Both Parties confirm that this Agreement represents their true intention and agree to perform their respective obligations strictly in accordance herewith.</div>
+            </div>
+
+            <div style="text-align:center;margin:16px 0 10px;font-size:14px;color:#2c3e6b;">
+                <span style="font-weight:600;">合同文本 / Contract Text：</span>
+                ☐ 中文版本 / Chinese Version &nbsp;&nbsp; ☐ English Version &nbsp;&nbsp; ☑ 中英文对照版本 / Bilingual Version
+                <br><span style="font-size:13px;color:#5a6a8a;">双方确认：各文本具有同等参考价值。如双方另有书面约定，以约定语言版本为准。</span>
+            </div>
+
+            <div style="text-align:center;margin:8px 0 18px;font-size:14px;color:#2c3e6b;">
+                <span style="font-weight:600;">合同份数 / Counterparts：</span>
+                本合同可采用纸质或电子形式签署。本合同可签署一份或多份正本。每份正本均具有同等法律效力。
+                <br><span style="font-size:13px;color:#5a6a8a;">This Agreement may be executed in paper or electronic form. It may be executed in one or more counterparts, each of which shall be deemed an original and all of which together shall constitute one and the same instrument.</span>
+            </div>
+
+            <div style="text-align:center;margin:8px 0 18px;font-size:14px;color:#2c3e6b;">
+                <span style="font-weight:600;">电子签署 / Electronic Signature：</span>
+                双方确认通过 Adobe Sign, DocuSign, 企业微信电子签, PDF电子签名, CA数字证书等依法认可的电子签名平台完成的电子签署，与纸质签署具有同等法律效力。
+                <br><span style="font-size:13px;color:#5a6a8a;">The Parties agree that electronic signatures made through legally recognized platforms (including but not limited to Adobe Sign, DocuSign, WeChat Work e-sign, PDF digital signature, CA digital certificate) shall have the same legal effect as wet-ink signatures.</span>
+            </div>
+
+            <div class="signature-grid">
+                <!-- 甲方签名 -->
+                <div class="sig-box">
+                    <div class="sig-label">
+                        甲方（委托人）· Party A (Principal)
+                        <span class="en">委托人 / Shipper</span>
+                    </div>
+                    <div class="sig-row"><span class="lbl">公司名称 / Company Name</span><input class="sig-input" type="text" placeholder="请填写公司名称 / Please enter company name" style="flex:2;"></div>
+                    <div class="sig-row"><span class="lbl">地址 / Address</span><input class="sig-input" type="text" placeholder="请填写地址 / Please enter address" style="flex:2;"></div>
+                    <div class="sig-row"><span class="lbl">代表人 / Representative</span><input class="sig-input" type="text" placeholder="请填写代表人姓名 / Please enter representative name" style="flex:2;"></div>
+                    <div class="sig-row"><span class="lbl">职务 / Title</span><input class="sig-input" type="text" placeholder="请填写职务 / Please enter title" style="flex:2;"></div>
+                    <div class="sig-row"><span class="lbl">签名 / Signature</span><input class="sig-input" type="text" placeholder="请签名 / Please sign" style="flex:2;font-family:'Brush Script MT','cursive',serif;font-size:18px;"></div>
+                    <div class="sig-row"><span class="lbl">日期 / Date</span><input class="sig-input" type="text" placeholder="YYYY-MM-DD" style="flex:1.5;"></div>
+                    <div class="sig-row"><span class="lbl">盖章 / Company Chop</span><input class="sig-input" type="text" placeholder="（盖章 / Seal）" style="flex:2;"></div>
+                </div>
+                <!-- 乙方签名 -->
+                <div class="sig-box">
+                    <div class="sig-label">
+                        乙方（货运代理人）· Party B (Freight Forwarder)
+                        <span class="en">货运代理人 / Freight Forwarder</span>
+                    </div>
+                    <div class="sig-row"><span class="lbl">公司名称 / Company Name</span><span style="flex:2;font-weight:700;color:#1a2a4a;">Changsha GlobalVertical Supply Chain Management Co., Ltd</span></div>
+                    <div class="sig-row"><span class="lbl">地址 / Address</span><span style="flex:2;font-size:13px;color:#2c3e6b;">Room 1302, Block B, Wanda Plaza, Xiangjiang Middle Road, Kaifu District, Changsha, Hunan, China</span></div>
+                    <div class="sig-row"><span class="lbl">代表人 / Representative</span><input class="sig-input" type="text" placeholder="请填写代表人姓名 / Please enter representative name" style="flex:2;"></div>
+                    <div class="sig-row"><span class="lbl">职务 / Title</span><input class="sig-input" type="text" placeholder="请填写职务 / Please enter title" style="flex:2;"></div>
+                    <div class="sig-row"><span class="lbl">签名 / Signature</span><input class="sig-input" type="text" placeholder="请签名 / Please sign" style="flex:2;font-family:'Brush Script MT','cursive',serif;font-size:18px;"></div>
+                    <div class="sig-row"><span class="lbl">日期 / Date</span><input class="sig-input" type="text" placeholder="YYYY-MM-DD" style="flex:1.5;"></div>
+                    <div class="sig-row"><span class="lbl">盖章 / Company Chop</span><input class="sig-input" type="text" placeholder="（盖章 / Seal）" style="flex:2;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 附件列表 ===== -->
+        <div class="annex-list">
+            <div class="annex-title">附件 · ANNEXES</div>
+            <div class="annex-grid">
+                <div class="item">Annex A — Definitions 国际物流术语定义</div>
+                <div class="item">Annex B — Scope of Logistics Services 物流服务范围</div>
+                <div class="item">Annex C — Quotation 报价单</div>
+                <div class="item">Annex D — Standard Operating Procedures 物流操作流程</div>
+                <div class="item">Annex E — Privacy Notice 数据保护说明</div>
+                <div class="item">Annex F — Claims Procedure 索赔流程</div>
+                <div class="item">Annex G — Cargo Insurance Instruction 保险委托书</div>
+                <div class="item">Annex H — Dangerous Goods Declaration 危险品声明</div>
+            </div>
+        </div>
+
+        <!-- ===== 法律声明 ===== -->
+        <div class="legal-notice">
+            <strong>法律声明 · LEGAL NOTICE</strong><br>
+            本合同受中华人民共和国法律管辖。除双方另有书面约定外，任何补充协议、报价单、电子邮件、运输委托、订舱确认、Invoice、Debit Note 均构成本合同不可分割的组成部分，与本合同具有同等法律效力。未经双方书面同意，任何一方不得擅自修改本合同。
+            <br><span class="en">This Agreement is governed by the laws of the People's Republic of China. Unless otherwise agreed in writing by both Parties, any supplementary agreement, quotation, email, shipping instruction, booking confirmation, invoice, or debit note shall form an integral part of this Agreement and have the same legal effect. Neither Party may unilaterally amend this Agreement without the prior written consent of the other Party.</span>
+        </div>
+
+        <!-- ===== 版权 ===== -->
+        <div class="copyright">
+            © Copyright <strong>Changsha GlobalVertical Supply Chain Management Co., Ltd</strong> &nbsp;|&nbsp; All Rights Reserved.
+            <br><span class="en">Version: GV-GTC V1.0 &nbsp;|&nbsp; Issue Date: 2026</span>
+        </div>
+
+    </div>
+    <!-- ===== 合同容器结束 ===== -->
+
+
+    <!-- ============================================================ -->
+    <!--                        JavaScript                              -->
+    <!-- ============================================================ -->
+    <script>
+        // =============================================================
+        //  1. 合同条款数据（完整 83 条，中英文对照）
+        // =============================================================
+        const clausesData = [
+            // ---- 第一章 ----
+            { num: '第一条', numEn: 'Article 1', title: '合同目的', titleEn: 'Purpose',
+                content: `<div class="zh"><strong>鉴于：</strong><br>
+            （一）甲方需要国际货物运输、仓储、订舱、报关、报检、配送及相关供应链服务；<br>
+            （二）乙方具备依法提供国际货运代理及供应链管理服务的能力；<br>
+            （三）双方依据《中华人民共和国民法典》《中华人民共和国海商法》及相关法律法规，在平等、自愿、公平、诚实信用原则基础上，经友好协商一致，订立本协议。</div>
+            <div class="en-block"><strong>Whereas:</strong><br>
+            Party A requires international freight forwarding and related logistics services;<br>
+            Party B possesses the capability to provide international freight forwarding and supply chain management services;<br>
+            Both Parties agree to enter into this Agreement in accordance with applicable laws and international commercial practices.</div>` },
+
+            { num: '第二条', numEn: 'Article 2', title: '定义', titleEn: 'Definitions',
+                content: `<div class="zh"><strong>2.1</strong> "货物（Goods）" 是指甲方委托乙方运输、仓储、报关或配送的一切货物、设备、包装物及附属文件。<br>
+            <strong>2.2</strong> "货运代理（Freight Forwarder）" 系指乙方作为物流服务组织者，根据客户委托安排运输、订舱、报关、仓储及其他供应链服务。除非乙方书面明确承诺作为契约承运人（Contracting Carrier），否则乙方始终仅作为国际货运代理人提供服务。<br>
+            <strong>2.3</strong> "承运人（Carrier）" 包括但不限于：船公司、航空公司、铁路运输经营人、公路运输承运人、驳船经营人、快递公司、多式联运经营人以及任何实际履行运输义务的第三方。<br>
+            <strong>2.4</strong> "运输服务" 包括但不限于：海运（FCL/LCL）、空运、铁路运输、多式联运、门到门运输、DDP、DDU、CIF、FOB、EXW、Amazon FBA运输、海外仓配送及其他双方书面确认的物流服务。<br>
+            <strong>2.5</strong> "工作日" 指中华人民共和国法定工作日。若目的国法律另有规定，则按当地法律执行。<br>
+            <strong>2.6</strong> "电子通讯" 包括：电子邮件、WhatsApp、微信、企业微信、Microsoft Teams、电子数据交换（EDI）、客户管理系统（CRM）以及双方书面确认的其他电子通讯方式。<br>
+            <strong>2.7</strong> 电子通讯效力：双方确认所有运输委托、报价确认、订舱确认、费用确认、运输指令、改单、放货指令、电子签名、扫描件、PDF版本、电子邮件确认、微信聊天记录、WhatsApp聊天记录，均具有与纸质文件同等法律效力。任何一方不得仅因文件采用电子形式而否认其法律效力。</div>
+            <div class="en-block"><strong>2.1</strong> "Goods" means all cargo, equipment, packaging and ancillary documents entrusted by Party A to Party B for transportation, warehousing, customs clearance or distribution.<br>
+            <strong>2.2</strong> "Freight Forwarder" means Party B acting as a logistics service organizer arranging transportation, booking, customs clearance, warehousing and other supply chain services on behalf of the client. Unless Party B expressly undertakes in writing to act as a Contracting Carrier, Party B shall always act solely as an international freight forwarder.<br>
+            <strong>2.3</strong> "Carrier" includes but is not limited to: shipping companies, airlines, rail operators, road hauliers, barge operators, courier companies, multimodal transport operators and any third party that actually performs the carriage.<br>
+            <strong>2.4</strong> "Transportation Services" include but are not limited to: sea freight (FCL/LCL), air freight, rail transport, multimodal transport, door-to-door delivery, DDP, DDU, CIF, FOB, EXW, Amazon FBA shipping, overseas warehouse distribution and other logistics services mutually confirmed in writing.<br>
+            <strong>2.5</strong> "Business Day" means a legal working day in the People's Republic of China. If the law of the destination country provides otherwise, the local law shall prevail.<br>
+            <strong>2.6</strong> "Electronic Communication" includes: email, WhatsApp, WeChat, WeChat Work, Microsoft Teams, Electronic Data Interchange (EDI), Customer Relationship Management (CRM) systems and other electronic means of communication confirmed in writing by both Parties.<br>
+            <strong>2.7</strong> Electronic Communication Effectiveness: The Parties confirm that all shipping instructions, quotation confirmations, booking confirmations, charge confirmations, transport instructions, amendment requests, cargo release instructions, electronic signatures, scanned copies, PDF versions, email confirmations, WeChat chat records and WhatsApp chat records shall have the same legal effect as paper documents. Neither Party may deny the legal effect of any document solely on the ground that it is in electronic form.</div>` },
+
+            { num: '第三条', numEn: 'Article 3', title: '合同成立', titleEn: 'Formation of Contract',
+                content: `<div class="zh"><strong>3.1</strong> 本合同为双方长期合作框架协议。每票货物运输委托可以通过以下任一方式成立：（一）电子邮件；（二）微信；（三）WhatsApp；（四）订舱委托书；（五）运输订单；（六）报价确认；（七）客户系统下单；（八）其他双方认可方式。<br>
+            <strong>3.2</strong> 乙方接受运输委托后，即视为双方就该票货物成立独立运输服务合同。除双方另有书面约定外，本合同自动适用于双方全部运输业务。<br>
+            <strong>3.3</strong> 如报价单、Booking Confirmation、SO、Shipping Instruction、House Bill、Invoice、Debit Note、Credit Note、Delivery Order 等文件与本合同存在不一致之处，除明确约定外，均应与本合同共同解释，并优先适用双方后续书面确认内容。</div>
+            <div class="en-block"><strong>3.1</strong> This Agreement is a framework agreement for long-term cooperation. Each shipment may be instructed by any of the following means: (i) email; (ii) WeChat; (iii) WhatsApp; (iv) booking note; (v) transport order; (vi) quotation confirmation; (vii) order placement through client system; (viii) other means agreed by both Parties.<br>
+            <strong>3.2</strong> Upon Party B's acceptance of a shipping instruction, a separate transport service contract is formed between the Parties with respect to that shipment. Unless otherwise agreed in writing, this Agreement shall automatically apply to all transport business between the Parties.<br>
+            <strong>3.3</strong> In the event of any inconsistency between documents such as Quotation, Booking Confirmation, SO, Shipping Instruction, House Bill, Invoice, Debit Note, Credit Note, Delivery Order and this Agreement, they shall be interpreted together with this Agreement, and the contents subsequently confirmed in writing by both Parties shall prevail, unless expressly agreed otherwise.</div>` },
+
+            { num: '第四条', numEn: 'Article 4', title: '服务范围', titleEn: 'Scope of Services',
+                content: `<div class="zh">乙方可根据客户委托提供包括但不限于：（一）国际海运；（二）国际空运；（三）国际铁路；（四）拖车运输；（五）仓储；（六）装箱；（七）拆箱；（八）拼箱；（九）报关；（十）报检；（十一）熏蒸；（十二）保险代办；（十三）海外清关协调；（十四）目的港配送；（十五）海外仓服务；（十六）供应链咨询；（十七）国际贸易配套服务；以及双方书面确认的其他物流服务。</div>
+            <div class="en-block">Party B may, upon the client's instruction, provide services including but not limited to: (i) international sea freight; (ii) international air freight; (iii) international rail; (iv) trucking; (v) warehousing; (vi) stuffing; (vii) stripping; (viii) consolidation; (ix) customs declaration; (x) inspection declaration; (xi) fumigation; (xii) insurance arrangement; (xiii) overseas customs clearance coordination; (xiv) destination delivery; (xv) overseas warehouse services; (xvi) supply chain consulting; (xvii) international trade ancillary services; and other logistics services confirmed in writing by both Parties.</div>` },
+
+            { num: '第五条', numEn: 'Article 5', title: '服务性质', titleEn: 'Nature of Services',
+                content: `<div class="zh">除非乙方另行签发自身运输单证并明确承诺作为契约承运人，否则：乙方仅作为国际货运代理人协调运输资源，并根据客户委托安排相关物流服务。乙方有权根据运输实际情况，自主选择承运人、中转港、运输路线、拼箱方案、仓储地点、配送方案、换船安排、多式联运方案而无需逐项取得甲方另行确认，但应以实现运输目的及合理商业安排为原则。运输过程中因航线调整、中转港变更、甩柜、拼箱优化、船期调整或其他合理运营安排导致的路线变化，不视为乙方违约；乙方应在合理范围内及时通知甲方，并尽商业上的合理努力降低因此产生的不利影响。</div>
+            <div class="en-block">Unless Party B issues its own transport documents and expressly undertakes to act as a Contracting Carrier, Party B acts solely as an international freight forwarder coordinating transport resources and arranging logistics services on behalf of the client. Party B shall have the right, in light of the actual transport situation, to select carriers, transshipment ports, routes, consolidation solutions, storage locations, delivery arrangements, vessel substitution and multimodal transport solutions without obtaining separate prior confirmation from Party A, provided that such decisions are made in accordance with the principle of achieving the transport purpose and reasonable commercial arrangements. Route changes due to flight/liner adjustments, transshipment port changes, roll-overs, consolidation optimization, schedule changes or other reasonable operational arrangements shall not be deemed a breach by Party B; Party B shall notify Party A promptly within a reasonable scope and use commercially reasonable efforts to mitigate any adverse effects.</div>` },
+
+            // ---- 第二章 ----
+            { num: '第六条', numEn: 'Article 6', title: '委托人的基本义务', titleEn: 'General Obligations of Party A',
+                content: `<div class="zh"><strong>6.1</strong> 甲方应保证其为货物合法所有权人、合法出口人、卖方、买方、进口商，或者已获得合法授权，有权委托乙方办理本合同项下全部物流及供应链服务。甲方保证签署本合同以及委托乙方提供服务不会违反任何法律法规、法院命令、政府限制或其与第三方签订的合同。<br>
+            <strong>6.2</strong> 甲方保证：其提供的所有资料、运输指令、文件及声明均真实、完整、合法、准确且不存在任何误导。包括但不限于：Commercial Invoice、Packing List、Sales Contract、Shipping Instruction、MSDS、Certificate of Origin、Export License、Import Permit、Lacey Declaration、fumigation certificate 以及其他运输及清关资料。因任何资料错误、不完整、遗漏、虚假或迟延提供导致的损失、罚款、仓储费、查验费、滞港费、滞箱费、退运费用或第三方索赔，由甲方承担全部责任及费用。</div>
+            <div class="en-block"><strong>6.1</strong> Party A warrants that it is the lawful owner, lawful exporter, seller, buyer, importer of the Goods, or has been duly authorized to engage Party B to provide all logistics and supply chain services under this Agreement. Party A warrants that the execution of this Agreement and the engagement of Party B's services will not violate any laws, court orders, government restrictions or contracts with third parties.<br>
+            <strong>6.2</strong> Party A warrants that all information, shipping instructions, documents and declarations provided are true, complete, lawful, accurate and not misleading, including but not limited to: Commercial Invoice, Packing List, Sales Contract, Shipping Instruction, MSDS, Certificate of Origin, Export License, Import Permit, Lacey Declaration, fumigation certificate and other transport and customs clearance documents. Any loss, fine, storage fee, examination fee, demurrage, detention, return cost or third-party claim arising from any incorrect, incomplete, omitted, false or delayed provision of such information shall be borne solely by Party A.</div>` },
+
+            { num: '第七条', numEn: 'Article 7', title: '货物合法性', titleEn: 'Cargo Compliance',
+                content: `<div class="zh">甲方保证：委托运输货物符合中华人民共和国、出口国、过境国、进口国、最终目的国全部适用法律法规，包括海关、税务、贸易管制、危险品、动植物检疫、食品、药品、医疗器械、无线电、木包装、环保、知识产权、出口管制、经济制裁等规定。乙方有权合理依赖甲方提供的信息，无义务主动核实货物的真实性、合法性或监管属性；但如发现明显异常或法律明确要求时，乙方可要求补充资料、暂停服务或拒绝承运。</div>
+            <div class="en-block">Party A warrants that the Goods entrusted for transport comply with all applicable laws and regulations of the People's Republic of China, the country of export, countries of transit, the country of import and the final country of destination, including those relating to customs, taxation, trade controls, dangerous goods, animal and plant quarantine, food, pharmaceuticals, medical devices, radio equipment, wood packaging, environmental protection, intellectual property, export controls and economic sanctions. Party B is entitled to reasonably rely on the information provided by Party A and has no obligation to proactively verify the authenticity, legality or regulatory attributes of the Goods; provided that, if obvious irregularities are discovered or if required by law, Party B may request supplementary information, suspend services or refuse to carry.</div>` },
+
+            { num: '第八条', numEn: 'Article 8', title: '禁止运输货物', titleEn: 'Prohibited Cargo',
+                content: `<div class="zh">甲方不得委托运输包括但不限于：（一）爆炸物；（二）武器；（三）毒品；（四）危险废物；（五）受国际制裁限制货物；（六）侵犯知识产权产品；（七）假冒商品；（八）未经许可出口货物；（九）违反出口管制产品；（十）未依法申报危险品；（十一）法律法规禁止运输的其他货物。如甲方违反上述规定，由此产生的一切行政、民事或刑事责任及全部损失由甲方承担；乙方有权立即暂停或终止服务，并要求甲方赔偿因此遭受的全部损失。</div>
+            <div class="en-block">Party A shall not entrust for transport any cargo including but not limited to: (i) explosives; (ii) weapons; (iii) narcotics; (iv) hazardous waste; (v) goods subject to international sanctions; (vi) goods infringing intellectual property rights; (vii) counterfeit goods; (viii) goods exported without authorization; (ix) goods in violation of export control laws; (x) dangerous goods not declared in accordance with law; (xi) other goods prohibited by laws and regulations. If Party A violates the foregoing, all administrative, civil or criminal liabilities and all losses arising therefrom shall be borne by Party A; Party B shall have the right to immediately suspend or terminate services and claim compensation for all losses suffered.</div>` },
+
+            { num: '第九条', numEn: 'Article 9', title: '危险品', titleEn: 'Dangerous Goods',
+                content: `<div class="zh">若货物属于 Dangerous Goods、Lithium Battery、Chemical Products、Magnetic Cargo、Temperature Controlled Cargo、IMDG、IATA DGR、ADR、RID 等特殊货物，甲方应于运输前书面通知乙方，并提供 MSDS、UN Number、Packing Certificate、Dangerous Goods Declaration、Battery Test Report、UN38.3 以及承运人要求的全部资料。若因甲方未披露或错误披露危险属性导致船公司、航空公司、海关或监管机构采取措施，由此产生的一切费用、罚款及赔偿责任均由甲方承担。</div>
+            <div class="en-block">If the Goods fall within the category of Dangerous Goods, Lithium Battery, Chemical Products, Magnetic Cargo, Temperature Controlled Cargo, IMDG, IATA DGR, ADR, RID or other special cargo, Party A shall notify Party B in writing prior to shipment and provide MSDS, UN Number, Packing Certificate, Dangerous Goods Declaration, Battery Test Report, UN38.3 and all other documents required by the Carrier. If any measures are taken by shipping companies, airlines, customs or regulatory authorities due to Party A's failure to disclose or incorrect disclosure of dangerous properties, all costs, fines and compensation liabilities arising therefrom shall be borne by Party A.</div>` },
+
+            { num: '第十条', numEn: 'Article 10', title: '包装责任', titleEn: 'Packing Responsibility',
+                content: `<div class="zh">甲方应保证货物包装符合国际运输标准、承运人要求、目的国法规以及货物自身性质。包装应能够承受正常装卸、堆码、海上运输、铁路运输、公路运输、多式联运、合理振动、合理温湿度变化。如包装不足导致货损、货差、渗漏、污染、第三方货损、集装箱损坏、港口损坏、船舶损坏、飞机损坏、车辆损坏，均由甲方承担责任。</div>
+            <div class="en-block">Party A shall ensure that the packaging of the Goods complies with international transport standards, Carrier requirements, destination country regulations and the nature of the Goods. The packaging shall be capable of withstanding normal loading and unloading, stacking, sea transport, rail transport, road transport, multimodal transport, reasonable vibration and reasonable changes in temperature and humidity. If inadequate packaging causes cargo damage, shortage, leakage, contamination, third-party cargo damage, container damage, port damage, vessel damage, aircraft damage or vehicle damage, all liability shall be borne by Party A.</div>` },
+
+            { num: '第十一条', numEn: 'Article 11', title: '货物申报', titleEn: 'Cargo Declaration',
+                content: `<div class="zh">甲方应保证货物名称、HS Code、数量、重量、体积、包装、价值、原产地、贸易方式、申报价格、品牌、型号、用途、收发货人资料真实、完整、准确。乙方可根据甲方提供资料办理运输及报关手续，但乙方无义务对甲方提供资料的真实性进行实质审查；甲方仍应对相关资料承担最终法律责任。如因上述资料错误导致海关罚款、查验、扣货、没收、销毁、退运、进口限制、补税、反倾销税、反补贴税、监管处罚，均由甲方承担。</div>
+            <div class="en-block">Party A shall ensure that the cargo description, HS Code, quantity, weight, volume, packaging, value, origin, trade terms, declared value, brand, model, use, and consignor/consignee details are true, complete and accurate. Party B may handle transport and customs declaration based on the information provided by Party A, but Party B has no obligation to conduct substantive verification of the accuracy of such information; Party A remains ultimately legally responsible for such information. Any customs fines, inspections, detention, confiscation, destruction, return, import restrictions, additional duties, anti-dumping duties, countervailing duties or regulatory penalties arising from errors in such information shall be borne by Party A.</div>` },
+
+            { num: '第十二条', numEn: 'Article 12', title: '知识产权保证', titleEn: 'IP Warranty',
+                content: `<div class="zh">甲方保证货物不侵犯任何国家、任何地区、任何第三方的商标、专利、版权、工业设计、商业秘密及其他知识产权。若因知识产权争议导致货物扣押、法院禁令、行政处罚、第三方索赔、律师费用，均由甲方承担。</div>
+            <div class="en-block">Party A warrants that the Goods do not infringe any trademarks, patents, copyrights, industrial designs, trade secrets or other intellectual property rights of any country, region or third party. Any cargo detention, court injunctions, administrative penalties, third-party claims or legal fees arising from intellectual property disputes shall be borne by Party A.</div>` },
+
+            { num: '第十三条', numEn: 'Article 13', title: '海关及监管责任', titleEn: 'Customs and Regulatory Liability',
+                content: `<div class="zh">甲方理解并确认：海关、边境管理机构、检验检疫机关、港口监管部门及其他有权机关依法实施的查验、抽检、X光检查、开箱检查、扣留、检疫、熏蒸、实验室检测、风险评估或其他行政措施，属于法定监管行为。因此产生的 Customs Examination Fee、Inspection Fee、Quarantine Fee、Fumigation Fee、Demurrage、Detention、Storage、Wharfage、Port Charges、Terminal Handling Charges、Government Charges 原则上由依法承担义务的一方负责；如系因甲方提供资料、货物属性或申报原因引起，则由甲方承担；乙方如先行垫付，有权向甲方全额追偿。</div>
+            <div class="en-block">Party A understands and acknowledges that examinations, random inspections, X-ray checks, container opening inspections, detention, quarantine, fumigation, laboratory tests, risk assessments or other administrative measures carried out by customs, border control, inspection and quarantine authorities, port regulators and other competent authorities in accordance with law are statutory regulatory actions. Any Customs Examination Fee, Inspection Fee, Quarantine Fee, Fumigation Fee, Demurrage, Detention, Storage, Wharfage, Port Charges, Terminal Handling Charges and Government Charges arising therefrom shall, in principle, be borne by the party legally responsible; if caused by Party A's information, cargo attributes or declaration, they shall be borne by Party A. If Party B pays such charges in advance, it shall have the right to recover the full amount from Party A.</div>` },
+
+            { num: '第十四条', numEn: 'Article 14', title: '保险', titleEn: 'Insurance',
+                content: `<div class="zh">除双方另有书面约定外，乙方无义务主动为货物购买运输保险。甲方如需 Cargo Insurance、All Risks、Institute Cargo Clauses (A)、War Risk、Strike Risk 等保险，应于货物出运前以书面形式委托乙方办理，并支付相应保险费用。未作书面委托的，视为甲方自行决定不通过乙方安排货物运输保险。</div>
+            <div class="en-block">Unless otherwise agreed in writing, Party B has no obligation to proactively arrange cargo insurance. If Party A requires Cargo Insurance, All Risks, Institute Cargo Clauses (A), War Risk, Strike Risk or other insurance, it shall instruct Party B in writing prior to shipment and pay the applicable insurance premiums. In the absence of a written instruction, Party A shall be deemed to have decided not to arrange cargo insurance through Party B.</div>` },
+
+            { num: '第十五条', numEn: 'Article 15', title: '赔偿及补偿责任', titleEn: 'Indemnity and Compensation',
+                content: `<div class="zh">如因甲方违反本章任何义务，导致乙方遭受任何损失，包括但不限于：向第三方承担赔偿责任、海关处罚、港口收费、承运人索赔、仓储费用、运输延误费用、律师费、仲裁费、诉讼费、调查费用、差旅费用、合理维权费用，甲方应赔偿乙方因此遭受的全部实际损失及合理费用。</div>
+            <div class="en-block">If Party A breaches any obligation under this Chapter and causes Party B to suffer any loss, including but not limited to: compensation liability to third parties, customs penalties, port charges, Carrier claims, storage costs, delay costs, legal fees, arbitration fees, litigation costs, investigation costs, travel expenses and reasonable enforcement costs, Party A shall indemnify Party B for all actual losses and reasonable expenses incurred.</div>` },
+
+            // ---- 第三章 ----
+            { num: '第十六条', numEn: 'Article 16', title: '服务标准', titleEn: 'Professional Standard of Services',
+                content: `<div class="zh"><strong>16.1</strong> 乙方应依据《中华人民共和国民法典》《中华人民共和国海商法》及其他适用法律法规，结合国际货运代理行业通常商业惯例，为甲方提供专业、审慎、诚信及持续性的国际物流服务。乙方应按照国际货运代理行业通常具备的专业能力、经验及合理商业判断，组织、协调及安排本合同项下各项物流服务。<br>
+            <strong>16.2</strong> 乙方应采取符合国际物流行业通常标准的合理措施，包括但不限于：（一）合理安排运输方案；（二）合理安排订舱计划；（三）合理协调拖车运输；（四）合理安排出口报关及进口清关协调；（五）合理安排仓储、中转及配送；（六）合理协调海外代理及相关第三方；（七）合理跟踪运输状态；（八）及时向甲方反馈重大运输异常；（九）采取合理商业措施降低运输风险。<br>
+            <strong>16.3</strong> 乙方提供服务时，应遵循诚信原则、合理谨慎原则、商业合理性原则、国际物流行业惯例、客户利益与运输安全兼顾原则。</div>
+            <div class="en-block"><strong>16.1</strong> Party B shall provide professional, prudent, honest and continuous international logistics services to Party A in accordance with the Civil Code of the PRC, the Maritime Code of the PRC and other applicable laws and regulations, combined with the usual commercial practices of the international freight forwarding industry. Party B shall organize, coordinate and arrange the logistics services under this Agreement with the professional competence, experience and reasonable commercial judgment ordinarily expected in the international freight forwarding industry.<br>
+            <strong>16.2</strong> Party B shall take reasonable measures in line with the usual standards of the international logistics industry, including but not limited to: (i) reasonably arranging transport plans; (ii) reasonably arranging booking plans; (iii) reasonably coordinating trucking; (iv) reasonably arranging export customs declaration and import customs clearance coordination; (v) reasonably arranging warehousing, transshipment and distribution; (vi) reasonably coordinating overseas agents and relevant third parties; (vii) reasonably tracking transport status; (viii) providing timely feedback to Party A on major transport abnormalities; (ix) taking reasonable commercial measures to reduce transport risks.<br>
+            <strong>16.3</strong> In providing services, Party B shall follow the principles of good faith, reasonable care, commercial reasonableness, international logistics industry practices, and balancing client interests with transport safety.</div>` },
+
+            { num: '第十七条', numEn: 'Article 17', title: '合理谨慎义务', titleEn: 'Duty of Due Diligence',
+                content: `<div class="zh">乙方应以国际货运代理行业通常具备的专业水平，采取合理谨慎措施履行本合同项下各项服务义务。乙方履行的是合理谨慎义务（Duty of Due Diligence），而非对运输结果承担绝对保证义务。因此，在乙方已尽合理注意义务的情况下，因承运人、港口、海关、政府机关或其他第三方原因造成的延误、费用增加或运输异常，不当然构成乙方违约。该原则与 FIATA 示范规则中关于货运代理责任基础的设计一致。</div>
+            <div class="en-block">Party B shall perform its service obligations under this Agreement with reasonable care and the level of professional competence ordinarily expected in the international freight forwarding industry. Party B's obligation is one of due diligence, not an absolute guarantee of transport results. Accordingly, where Party B has exercised reasonable care, delays, cost increases or transport abnormalities caused by Carriers, ports, customs, government authorities or other third parties shall not automatically constitute a breach by Party B. This principle is consistent with the design of the FIATA Model Rules regarding the basis of freight forwarder liability.</div>` },
+
+            { num: '第十八条', numEn: 'Article 18', title: '承运人及第三方选择义务', titleEn: 'Carrier and Third-Party Selection',
+                content: `<div class="zh">乙方应根据货物性质、运输要求、目的地及市场情况，合理选择具有合法经营资格及商业信誉的第三方服务提供者，包括但不限于：船公司、航空公司、铁路经营人、公路运输承运人、多式联运经营人、海外代理、仓储企业、清关代理、配送服务商。乙方应基于商业合理原则进行选择，但不保证任何第三方在运输过程中不会发生延误、错误、罢工、停航或其他不可控制事件。</div>
+            <div class="en-block">Party B shall, based on the nature of the Goods, transport requirements, destination and market conditions, reasonably select third-party service providers with legal operating qualifications and commercial reputation, including but not limited to: shipping companies, airlines, rail operators, road hauliers, multimodal transport operators, overseas agents, warehousing companies, customs brokers and delivery service providers. Party B shall make such selections on a commercially reasonable basis, but does not guarantee that any third party will not experience delays, errors, strikes, cancellations or other uncontrollable events during transport.</div>` },
+
+            { num: '第十九条', numEn: 'Article 19', title: '信息通知义务', titleEn: 'Information Notification',
+                content: `<div class="zh">乙方应在合理可行范围内持续向甲方提供运输信息，包括但不限于：订舱确认、船期变更、装船状态、中转情况、ETA更新、清关要求、派送安排、异常情况通知。如因船公司、航空公司、港口、海关、铁路经营人或其他第三方未及时提供相关信息，导致乙方无法第一时间通知甲方的，乙方应在获得相关信息后合理期限内通知甲方。</div>
+            <div class="en-block">Party B shall, within a reasonably practicable range, continuously provide Party A with transport information, including but not limited to: booking confirmations, schedule changes, loading status, transshipment status, ETA updates, customs clearance requirements, delivery arrangements and abnormality notifications. If Party B is unable to notify Party A immediately due to the failure of shipping companies, airlines, ports, customs, rail operators or other third parties to provide relevant information in a timely manner, Party B shall notify Party A within a reasonable period after obtaining such information.</div>` },
+
+            { num: '第二十条', numEn: 'Article 20', title: '文件处理义务', titleEn: 'Documentation Obligations',
+                content: `<div class="zh">乙方应依据甲方提供的运输指令及单证资料，合理办理订舱、报关、单证制作、提单签发协调、放货协调、海外代理通知、清关协调、配送协调。乙方有权合理依赖甲方提供资料办理相关业务，对甲方资料不承担全面审查义务；但对于明显错误或依法必须核验的事项，应及时通知甲方更正或补充。</div>
+            <div class="en-block">Party B shall, based on the shipping instructions and documentation provided by Party A, reasonably handle booking, customs declaration, document preparation, coordination of Bill of Lading issuance, cargo release coordination, overseas agent notification, customs clearance coordination and delivery coordination. Party B is entitled to reasonably rely on the information provided by Party A for the relevant business and does not assume an obligation to comprehensively review Party A's information; provided that, for obvious errors or matters that must be verified by law, Party B shall promptly notify Party A to correct or supplement.</div>` },
+
+            { num: '第二十一条', numEn: 'Article 21', title: '风险提示义务', titleEn: 'Risk Warning',
+                content: `<div class="zh">乙方应依据其专业经验，对可能影响运输安全、时效或费用的重大风险，在合理可行范围内向甲方作出提示，包括但不限于：港口拥堵、船期延误、旺季爆舱、海关查验、港口罢工、台风飓风等自然灾害、国际贸易政策变化、制裁或出口管制风险。上述风险提示属于基于已知信息作出的专业意见，不构成对运输结果或时效的保证。</div>
+            <div class="en-block">Party B shall, based on its professional experience, provide reasonable warnings to Party A regarding major risks that may affect transport safety, timing or costs, including but not limited to: port congestion, schedule delays, peak season overbooking, customs inspections, port strikes, natural disasters such as typhoons and hurricanes, changes in international trade policies, sanctions or export control risks. The above risk warnings are professional opinions based on known information and do not constitute a guarantee of transport results or timing.</div>` },
+
+            { num: '第二十二条', numEn: 'Article 22', title: '服务记录义务', titleEn: 'Service Record Keeping',
+                content: `<div class="zh">乙方应妥善保存运输过程中形成的主要业务记录，包括运输指令、订舱记录、电子邮件、费用记录及其他相关资料，并依法履行保密义务。</div>
+            <div class="en-block">Party B shall properly maintain the main business records generated during the transport process, including shipping instructions, booking records, emails, cost records and other relevant materials, and shall perform its confidentiality obligations in accordance with law.</div>` },
+
+            { num: '第二十三条', numEn: 'Article 23', title: '服务改进义务', titleEn: 'Service Improvement',
+                content: `<div class="zh">乙方应根据法律法规变化、国际运输规则调整及行业最佳实践，不断完善服务流程，提高运输效率和风险控制水平，为甲方提供持续优化的物流解决方案。</div>
+            <div class="en-block">Party B shall continuously improve its service processes, enhance transport efficiency and risk control levels in light of changes in laws and regulations, adjustments to international transport rules and industry best practices, and provide Party A with continuously optimized logistics solutions.</div>` },
+
+            // ---- 第二十四条至第三十四条（简写，因为内容较少） ----
+            { num: '第二十四条', numEn: 'Article 24', title: '运输路线决定权', titleEn: 'Route Determination',
+                content: `<div class="zh">乙方有权根据实际情况决定运输路线，以实现安全、经济、高效的运输安排。</div>
+            <div class="en-block">Party B shall have the right to determine the transport route based on actual circumstances to achieve safe, economical and efficient transport arrangements.</div>` },
+            { num: '第二十五条', numEn: 'Article 25', title: '承运人选择权', titleEn: 'Carrier Selection',
+                content: `<div class="zh">乙方有权根据市场情况、运价、舱位及服务品质等因素，自主选择承运人。</div>
+            <div class="en-block">Party B shall have the right to independently select Carriers based on market conditions, freight rates, space availability and service quality.</div>` },
+            { num: '第二十六条', numEn: 'Article 26', title: '中转运输权', titleEn: 'Transshipment Right',
+                content: `<div class="zh">乙方有权根据运输需要安排货物中转，包括更换运输工具或中转港。</div>
+            <div class="en-block">Party B shall have the right to arrange transshipment of Goods as required by transport needs, including changing the means of transport or transshipment port.</div>` },
+            { num: '第二十七条', numEn: 'Article 27', title: '拼箱决定权', titleEn: 'Consolidation Decision',
+                content: `<div class="zh">乙方有权根据市场情况决定是否将货物与其他货物拼箱运输，以优化成本。</div>
+            <div class="en-block">Party B shall have the right to decide whether to consolidate the Goods with other cargo for transport based on market conditions to optimize costs.</div>` },
+            { num: '第二十八条', numEn: 'Article 28', title: 'ETA属于预计时间', titleEn: 'ETA is Estimated',
+                content: `<div class="zh">双方确认，ETA（预计到达时间）仅为预计时间，不构成对实际到达时间的保证。</div>
+            <div class="en-block">The Parties confirm that ETA (Estimated Time of Arrival) is only an estimated time and does not constitute a guarantee of actual arrival time.</div>` },
+            { num: '第二十九条', numEn: 'Article 29', title: '暂停运输权', titleEn: 'Suspension of Transport',
+                content: `<div class="zh">如发生可能危及运输安全或违反法律法规的情形，乙方有权暂停运输，并及时通知甲方。</div>
+            <div class="en-block">If circumstances arise that may endanger transport safety or violate laws and regulations, Party B shall have the right to suspend transport and promptly notify Party A.</div>` },
+            { num: '第三十条', numEn: 'Article 30', title: '留置权', titleEn: 'Lien',
+                content: `<div class="zh">乙方依法享有对货物及相关单证的留置权，以担保甲方到期付款义务的履行。</div>
+            <div class="en-block">Party B shall have a statutory lien on the Goods and related documents to secure Party A's payment obligations when due.</div>` },
+            { num: '第三十一条', numEn: 'Article 31', title: '第三方责任', titleEn: 'Third-Party Liability',
+                content: `<div class="zh">乙方不对其合理选定的第三方服务提供者的行为或疏忽承担责任，但乙方应尽合理努力协调解决。</div>
+            <div class="en-block">Party B shall not be liable for the acts or omissions of third-party service providers reasonably selected by it, but Party B shall use reasonable efforts to coordinate and resolve issues.</div>` },
+            { num: '第三十二条', numEn: 'Article 32', title: '电子通讯', titleEn: 'Electronic Communication',
+                content: `<div class="zh">双方确认电子通讯方式具有法律效力，详见本合同第二条定义。</div>
+            <div class="en-block">The Parties confirm that electronic communication methods have legal effect, as detailed in Article 2 of this Agreement.</div>` },
+            { num: '第三十三条', numEn: 'Article 33', title: '保密例外', titleEn: 'Confidentiality Exception',
+                content: `<div class="zh">乙方为履行合同目的，可在必要范围内向承运人、海关等第三方披露必要信息。</div>
+            <div class="en-block">Party B may, to the extent necessary for the performance of this Agreement, disclose necessary information to Carriers, customs and other third parties.</div>` },
+            { num: '第三十四条', numEn: 'Article 34', title: '合同解除权', titleEn: 'Right of Termination',
+                content: `<div class="zh">在对方严重违约且未在合理期限内纠正的情况下，守约方有权解除本合同。</div>
+            <div class="en-block">In the event of a material breach by the other Party that is not cured within a reasonable period, the non-breaching Party shall have the right to terminate this Agreement.</div>` },
+
+            // ---- 第四章 ----
+            { num: '第三十五条', numEn: 'Article 35', title: '服务费用', titleEn: 'Service Charges',
+                content: `<div class="zh"><strong>35.1</strong> 甲方应按照双方确认的报价单（Quotation）、运输委托书（Booking Confirmation）、费用确认书（Charge Confirmation）、商业报价（Commercial Proposal）、Invoice、Debit Note 支付全部运输及相关费用。<br>
+            <strong>35.2</strong> 除双方另有书面约定外，乙方服务费用包括但不限于：（一）国际海运费；（二）国际空运费；（三）铁路运输费；（四）拖车费；（五）仓储费；（六）装卸费；（七）报关费；（八）报检费；（九）文件费；（十）订舱费；（十一）目的港代理费；（十二）海外仓费用；（十三）保险代办费；（十四）其他经双方确认的物流服务费用。<br>
+            <strong>35.3</strong> 因运输过程中依法产生的海关税费、关税、进口增值税、GST、VAT、消费税、码头收费、港口收费、仓储费、Demurrage、Detention、Inspection Fee、Quarantine Fee、Government Charges 以及其他依法由货物或委托人承担的费用，除双方另有书面约定外，均由甲方承担。</div>
+            <div class="en-block"><strong>35.1</strong> Party A shall pay all transport and related charges in accordance with the Quotation, Booking Confirmation, Charge Confirmation, Commercial Proposal, Invoice and Debit Note confirmed by both Parties.<br>
+            <strong>35.2</strong> Unless otherwise agreed in writing, Party B's service charges include but are not limited to: (i) international sea freight; (ii) international air freight; (iii) rail transport charges; (iv) trucking charges; (v) warehousing charges; (vi) loading/unloading charges; (vii) customs declaration charges; (viii) inspection declaration charges; (ix) documentation charges; (x) booking charges; (xi) destination agent charges; (xii) overseas warehouse charges; (xiii) insurance arrangement charges; (xiv) other logistics service charges confirmed by both Parties.<br>
+            <strong>35.3</strong> Customs duties, tariffs, import VAT, GST, VAT, consumption taxes, wharfage, port charges, storage, Demurrage, Detention, Inspection Fee, Quarantine Fee, Government Charges and other charges legally incurred during transport that are borne by the Goods or the shipper, unless otherwise agreed in writing, shall be borne by Party A.</div>` },
+
+            { num: '第三十六条', numEn: 'Article 36', title: '报价', titleEn: 'Quotations',
+                content: `<div class="zh">乙方提供的所有报价均基于报价时已知信息及市场情况作出。除报价中明确注明固定价格外，报价不构成长期固定价格承诺。报价依据包括但不限于：运价、汇率、燃油附加费、旺季附加费、港口收费、舱位情况、承运人附加费、政府收费、国际贸易政策。如发生船公司调价、航空公司调价、铁路调价、港口收费调整、汇率大幅波动、政府新增收费、战争、制裁、重大公共事件、燃油价格异常波动、国际运输市场重大变化，乙方有权根据实际增加的成本合理调整报价，并应及时通知甲方。该调整应以新增成本或市场变化为基础，不得任意提高收费。</div>
+            <div class="en-block">All quotations provided by Party B are based on the information known and market conditions at the time of quotation. Unless expressly stated as a fixed price in the quotation, quotations do not constitute a long-term fixed price commitment. Quotation bases include but are not limited to: freight rates, exchange rates, fuel surcharges, peak season surcharges, port charges, space availability, Carrier surcharges, government charges and international trade policies. In the event of shipping company rate adjustments, airline rate adjustments, rail rate adjustments, port charge adjustments, significant exchange rate fluctuations, new government charges, war, sanctions, major public events, abnormal fuel price fluctuations or major changes in the international transport market, Party B shall have the right to reasonably adjust quotations based on actual increased costs and shall notify Party A promptly. Such adjustments shall be based on additional costs or market changes and shall not be arbitrary.</div>` },
+
+            { num: '第三十七条', numEn: 'Article 37', title: '额外费用', titleEn: 'Additional Charges',
+                content: `<div class="zh">运输过程中，如发生双方签约时无法合理预见的费用，包括但不限于：港口拥堵、海关查验、熏蒸、消杀、X-Ray、开箱查验、港口改港、甩柜、二次配送、退运、仓储、等待卸货、重新订舱、政府新增收费、额外保险、临时监管措施，该等合理增加的费用由依法应承担责任的一方承担；如属于运输过程中为维护甲方利益而发生且无法预见的合理支出，甲方应予以支付。FIATA 示范规则亦规定，在不可预见情况下货运代理人为客户最佳利益采取措施所产生的额外费用，应由客户承担。</div>
+            <div class="en-block">During transport, if costs arise that could not reasonably be foreseen at the time of contracting, including but not limited to: port congestion, customs inspections, fumigation, disinfection, X-Ray, container opening inspections, port diversion, roll-over, second delivery, return, storage, waiting for discharge, re-booking, new government charges, additional insurance and temporary regulatory measures, such reasonably increased costs shall be borne by the party legally responsible. If they are reasonable unforeseeable expenditures incurred during transport in the best interests of Party A, Party A shall pay them. The FIATA Model Rules also provide that additional costs incurred by the freight forwarder in taking measures in the client's best interest in unforeseen circumstances shall be borne by the client.</div>` },
+
+            { num: '第三十八条', numEn: 'Article 38', title: '发票', titleEn: 'Invoicing',
+                content: `<div class="zh">乙方有权根据运输节点、合同约定、阶段服务、第三方收费向甲方开具 Invoice、Debit Note、Statement 或其他费用通知。甲方应按照约定付款期限支付。</div>
+            <div class="en-block">Party B shall have the right to issue Invoices, Debit Notes, Statements or other charge notices to Party A based on transport milestones, contractual terms, stage services and third-party charges. Party A shall pay in accordance with the agreed payment terms.</div>` },
+
+            { num: '第三十九条', numEn: 'Article 39', title: '付款期限', titleEn: 'Payment Terms',
+                content: `<div class="zh">除双方另有约定外，所有应付款项应于发票开具之日起 <strong>5个自然日</strong> 内支付。乙方有权要求预付款、部分预付款、全额预付款、保证金、信用额度、分阶段付款。</div>
+            <div class="en-block">Unless otherwise agreed, all amounts due shall be paid within <strong>5 calendar days</strong> from the date of invoice. Party B shall have the right to require advance payment, partial advance payment, full advance payment, security deposits, credit limits or staged payments.</div>` },
+
+            { num: '第四十条', numEn: 'Article 40', title: '不得抵销', titleEn: 'No Set-off',
+                content: `<div class="zh">甲方不得因货损、货差、运输延误、索赔、第三方争议、合同争议或其他任何原因，擅自扣减、延期、抵销或拒绝支付任何已经到期的运输费用。如甲方认为其享有索赔权，应按照本合同约定另行主张，但不得影响到期费用支付。这一安排与 FIATA Model Rules 关于到期款项不得因反索赔或抵销而延迟支付的原则一致。</div>
+            <div class="en-block">Party A shall not, on account of cargo damage, shortage, transport delay, claims, third-party disputes, contract disputes or any other reason, unilaterally deduct, delay, set off or refuse to pay any transport charges that are due. If Party A believes it has a claim, it shall assert such claim separately in accordance with this Agreement, but this shall not affect the payment of due charges. This arrangement is consistent with the FIATA Model Rules principle that due amounts shall not be delayed on account of counterclaims or set-offs.</div>` },
+
+            { num: '第四十一条', numEn: 'Article 41', title: '逾期付款', titleEn: 'Late Payment',
+                content: `<div class="zh">甲方逾期付款的，乙方有权暂停运输、暂停放货、暂停签发运输文件、暂停后续业务、暂停信用额度，并要求甲方承担合理逾期利息、律师费、催收费、调查费、诉讼费、仲裁费及其他合理维权费用。</div>
+            <div class="en-block">If Party A fails to pay on time, Party B shall have the right to suspend transport, suspend cargo release, suspend issuance of transport documents, suspend subsequent business, suspend credit limits, and claim from Party A reasonable late payment interest, legal fees, collection fees, investigation costs, litigation costs, arbitration costs and other reasonable enforcement expenses.</div>` },
+
+            { num: '第四十二条', numEn: 'Article 42', title: '留置权', titleEn: 'Lien',
+                content: `<div class="zh">在适用法律允许范围内，乙方对于其占有、控制或依法可控制的货物及相关运输单证，就甲方任何到期未付款项享有一般留置权（General Lien）。留置对象包括：货物、提单、House Bill、Delivery Order、放货指令、仓单、其他运输文件。如甲方在乙方发出合理通知后仍未履行付款义务，乙方可依法采取合理措施实现留置权，包括要求继续承担仓储费用、保管费用及其他因实现留置权发生的合理费用。</div>
+            <div class="en-block">To the extent permitted by applicable law, Party B shall have a General Lien on the Goods and related transport documents in its possession, control or legal custody, in respect of any outstanding amounts due from Party A. The lien shall apply to: Goods, Bills of Lading, House Bills, Delivery Orders, cargo release instructions, warehouse receipts and other transport documents. If Party A fails to perform its payment obligations after reasonable notice from Party B, Party B may take reasonable measures to enforce the lien in accordance with law, including claiming continued storage charges, custody charges and other reasonable costs incurred in enforcing the lien.</div>` },
+
+            { num: '第四十三条', numEn: 'Article 43', title: '税务', titleEn: 'Taxation',
+                content: `<div class="zh">除双方另有书面约定外，乙方报价不包含：关税、GST、VAT、消费税、进口税、反倾销税、反补贴税、海关罚款、政府行政收费以及目的港依法应缴纳的其他税费。甲方应依法承担上述费用。</div>
+            <div class="en-block">Unless otherwise agreed in writing, Party B's quotations do not include: customs duties, GST, VAT, consumption taxes, import taxes, anti-dumping duties, countervailing duties, customs fines, government administrative charges and other taxes and charges payable at the destination in accordance with law. Party A shall bear the above charges in accordance with law.</div>` },
+
+            { num: '第四十四条', numEn: 'Article 44', title: '币种及汇率', titleEn: 'Currency and Exchange Rate',
+                content: `<div class="zh">双方可约定以人民币、美元、澳元、加元或其他合法货币进行结算。如付款币种与报价币种不一致，双方可按照约定汇率或付款日双方确认的汇率进行折算；如合同未约定，可参照双方确认的银行牌价或商业汇率执行。</div>
+            <div class="en-block">The Parties may agree to settle in RMB, USD, AUD, CAD or other lawful currencies. If the payment currency differs from the quotation currency, the Parties may convert at the agreed exchange rate or the rate confirmed by both Parties on the payment date; if not agreed in the contract, the bank exchange rate or commercial rate confirmed by both Parties may be used.</div>` },
+
+            // ---- 第五章 ----
+            { num: '第四十五条', numEn: 'Article 45', title: '责任基础', titleEn: 'Basis of Liability',
+                content: `<div class="zh"><strong>45.1</strong> 乙方应仅就因其违反本合同约定且依法应承担责任的行为承担赔偿责任。乙方承担责任，应以实际发生的直接损失为限。<br>
+            <strong>45.2</strong> 甲方应证明：（一）乙方存在违约或依法应承担责任的行为；（二）实际损失已经发生；（三）乙方行为与损失之间具有直接因果关系。否则，乙方无需承担赔偿责任。<br>
+            <strong>45.3</strong> 乙方承担赔偿责任，应以适用法律、国际运输公约、承运人运输条款、本合同约定综合确定。如不同规定存在冲突，应适用依法具有优先效力的规定。FIATA 示范规则亦要求根据货运代理人的身份（代理人或契约承运人）及适用运输方式确定责任基础。</div>
+            <div class="en-block"><strong>45.1</strong> Party B shall only be liable for compensation for breaches of this Agreement for which it is legally responsible. Party B's liability shall be limited to actual direct losses incurred.<br>
+            <strong>45.2</strong> Party A must prove: (i) that Party B has breached or is legally responsible for an act; (ii) that actual loss has occurred; and (iii) that there is a direct causal link between Party B's act and the loss. Otherwise, Party B shall not be liable for compensation.<br>
+            <strong>45.3</strong> Party B's liability for compensation shall be determined comprehensively by applicable law, international transport conventions, Carrier's terms and conditions, and this Agreement. In the event of conflict between different provisions, the provision having priority under law shall apply. The FIATA Model Rules also require that the basis of liability be determined according to the freight forwarder's capacity (agent or contracting carrier) and the applicable mode of transport.</div>` },
+
+            { num: '第四十六条', numEn: 'Article 46', title: '责任排除', titleEn: 'Exclusions of Liability',
+                content: `<div class="zh">乙方在下列情况下不承担赔偿责任：（一）货物固有缺陷；（二）自然损耗；（三）自然挥发；（四）锈蚀；（五）腐烂；（六）自燃；（七）包装不良；（八）标识错误；（九）货物自身性质；（十）甲方提供资料错误；（十一）甲方迟延提供文件；（十二）收货人原因；（十三）进口商原因；（十四）目的港无人提货；（十五）海关依法查验；（十六）检疫；（十七）港口拥堵；（十八）船公司甩柜；（十九）航班取消；（二十）铁路停运；（二十一）战争；（二十二）制裁；（二十三）政府禁令；（二十四）恐怖袭击；（二十五）网络攻击导致承运系统中断；（二十六）不可抗力；（二十七）法律规定的其他免责情形。FIATA Model Rules 同样明确将未申报贵重物品或危险品、延误（未特别约定）、间接损失、货物固有缺陷、客户行为及包装不当等列为责任排除事项。</div>
+            <div class="en-block">Party B shall not be liable for compensation in the following circumstances: (i) inherent defect of the Goods; (ii) natural wastage; (iii) natural evaporation; (iv) rust; (v) decay; (vi) spontaneous combustion; (vii) inadequate packaging; (viii) incorrect marking; (ix) nature of the Goods; (x) incorrect information provided by Party A; (xi) delay by Party A in providing documents; (xii) acts of the consignee; (xiii) acts of the importer; (xiv) non-collection at destination; (xv) customs inspections carried out in accordance with law; (xvi) quarantine; (xvii) port congestion; (xviii) shipping company roll-over; (xix) flight cancellation; (xx) rail stoppage; (xxi) war; (xxii) sanctions; (xxiii) government prohibitions; (xxiv) terrorist attacks; (xxv) cyber attacks causing carrier system disruption; (xxvi) force majeure; (xxvii) other exemptions provided by law. The FIATA Model Rules also expressly list non-declaration of valuable or dangerous goods, delay (unless specially agreed), indirect loss, inherent defects, client conduct and improper packaging as excluded liabilities.</div>` },
+
+            { num: '第四十七条', numEn: 'Article 47', title: '延误责任', titleEn: 'Liability for Delay',
+                content: `<div class="zh">除双方另有书面明确约定运输时效保证外，乙方不对运输时间、船期、ETA、ETD、清关时间、派送时间、签收时间作出保证。如依法需要承担延误责任，赔偿范围以法律规定或双方约定为限。FIATA 示范规则亦规定，因延误造成的损失，仅在货运代理明确书面同意承担该项责任时方可主张。</div>
+            <div class="en-block">Unless expressly agreed in writing by both Parties on transport time guarantees, Party B does not guarantee transport time, shipping schedule, ETA, ETD, customs clearance time, delivery time or receipt time. If liable for delay under law, the scope of compensation shall be limited to that provided by law or agreed by the Parties. The FIATA Model Rules also provide that loss due to delay may only be claimed where the freight forwarder has expressly agreed in writing to assume such liability.</div>` },
+
+            { num: '第四十八条', numEn: 'Article 48', title: '间接损失', titleEn: 'Indirect Loss',
+                content: `<div class="zh">无论基于违约、侵权、保证、赔偿或其他法律依据，乙方均不对以下损失承担赔偿责任：利润损失、市场损失、订单取消、客户流失、停工损失、商誉损失、预期收益、间接损失、附带损失、惩罚性赔偿。除非法律强制规定不得排除。FIATA Model Rules 将利润损失、市场损失等列为典型的间接或后果性损失（Indirect or Consequential Loss），通常不属于货运代理人的赔偿范围。</div>
+            <div class="en-block">Regardless of whether based on breach of contract, tort, warranty, indemnity or other legal grounds, Party B shall not be liable for: loss of profits, loss of market, cancellation of orders, loss of customers, loss of business interruption, loss of goodwill, loss of anticipated revenue, indirect loss, consequential loss or punitive damages, unless mandatory law provides otherwise. The FIATA Model Rules list loss of profits, loss of market, etc. as typical Indirect or Consequential Loss, which are generally not within the scope of a freight forwarder's liability.</div>` },
+
+            { num: '第四十九条', numEn: 'Article 49', title: '赔偿金额计算', titleEn: 'Calculation of Compensation',
+                content: `<div class="zh">货物发生灭失或损坏时，赔偿金额按照货物实际价值、市场价格、商业发票、保险赔偿标准、法律规定综合确定。货物价值无法确定时，按照同类货物正常市场价格确定。</div>
+            <div class="en-block">In the event of loss or damage to the Goods, the amount of compensation shall be determined comprehensively by the actual value of the Goods, market price, commercial invoice, insurance compensation standards and legal provisions. If the value of the Goods cannot be determined, it shall be determined by the normal market price of similar goods.</div>` },
+
+            { num: '第五十条', numEn: 'Article 50', title: '责任限额', titleEn: 'Limitation of Liability',
+                content: `<div class="zh">除法律另有强制性规定或双方另有书面约定外，乙方作为货运代理人承担的赔偿责任，应适用相应运输方式的法律、公约、承运人责任限制及本合同约定。如乙方依法承担赔偿责任且不存在更高强制责任标准，其责任限额原则上不超过 <strong>2 SDR/公斤毛重</strong>；如适用法律、公约或承运人责任限额另有规定，则从其规定。如甲方希望按照货物实际价值获得保障，应在货物交运前书面声明货物价值并委托乙方办理货物运输保险。</div>
+            <div class="en-block">Unless otherwise mandatorily provided by law or agreed in writing by both Parties, Party B's liability as a freight forwarder shall be subject to the applicable law, conventions, Carrier's liability limits and this Agreement. If Party B is liable under law and no higher mandatory standard applies, the liability limit shall in principle not exceed <strong>2 SDR per kilogram of gross weight</strong>; if the applicable law, convention or Carrier's liability limit provides otherwise, such provision shall prevail. If Party A wishes to obtain coverage based on the actual value of the Goods, it shall declare the value in writing prior to shipment and instruct Party B to arrange cargo insurance.</div>` },
+
+            { num: '第五十一条', numEn: 'Article 51', title: '贵重货物', titleEn: 'Valuable Goods',
+                content: `<div class="zh">甲方运输现金、黄金、白银、珠宝、古董、艺术品、证券、加密资产存储介质、高价值电子产品或其他贵重物品，应提前书面声明。未经书面声明，乙方无需承担高于本合同责任限制的赔偿责任。</div>
+            <div class="en-block">If Party A transports cash, gold, silver, jewelry, antiques, works of art, securities, crypto-asset storage media, high-value electronic products or other valuable items, it shall make a written declaration in advance. In the absence of such written declaration, Party B shall not be liable for compensation exceeding the liability limits set out in this Agreement.</div>` },
+
+            { num: '第五十二条', numEn: 'Article 52', title: '索赔程序', titleEn: 'Claims Procedure',
+                content: `<div class="zh">甲方发现货损、货差、灭失、延误应立即保留现场、拍照、通知乙方、通知承运人，并应于收货后 <strong>七（7）日内</strong> 向乙方提出书面索赔。逾期提出，在法律允许范围内，视为货物已按照运输单证记载状态交付，但法律规定不得缩短索赔期间的情形除外。</div>
+            <div class="en-block">Upon discovering cargo damage, shortage, loss or delay, Party A shall immediately preserve the scene, take photographs, notify Party B and notify the Carrier, and shall submit a written claim to Party B within <strong>seven (7) days</strong> after receipt of the Goods. If the claim is not submitted within such period, to the extent permitted by law, the Goods shall be deemed to have been delivered in the condition stated in the transport documents, except where the law does not permit shortening of the claim period.</div>` },
+
+            { num: '第五十三条', numEn: 'Article 53', title: '索赔资料', titleEn: 'Claim Documentation',
+                content: `<div class="zh">索赔应至少提供：运输单据、提单、Invoice、Packing List、货损照片、检验报告、维修报价、赔偿依据、其他合理证明材料。乙方有权要求补充资料。</div>
+            <div class="en-block">A claim shall be supported by at least: transport documents, Bill of Lading, Invoice, Packing List, photographs of damage, inspection report, repair quotation, basis for compensation and other reasonable supporting materials. Party B shall have the right to request supplementary information.</div>` },
+
+            { num: '第五十四条', numEn: 'Article 54', title: '代位追偿', titleEn: 'Subrogation',
+                content: `<div class="zh">如乙方已向甲方赔偿，乙方有权依法取得相应追偿权，向船公司、航空公司、港口、仓库、拖车公司、保险公司、其他责任人进行追偿。甲方应积极配合提供必要资料，不得实施妨碍追偿的行为。</div>
+            <div class="en-block">If Party B has compensated Party A, Party B shall have the right to obtain the corresponding right of recourse under law and pursue recovery against shipping companies, airlines, ports, warehouses, trucking companies, insurance companies and other responsible parties. Party A shall actively cooperate in providing necessary information and shall not take any action that hinders such recovery.</div>` },
+
+            // ---- 第六章 ----
+            { num: '第五十七条', numEn: 'Article 57', title: '风险分配原则', titleEn: 'Allocation of Risks',
+                content: `<div class="zh"><strong>57.1</strong> 双方确认：国际物流运输涉及多个独立主体，包括但不限于：承运人、港口、码头、海关、检验检疫机构、铁路经营人、航空公司、仓储企业、海外代理、政府监管部门。运输过程中因上述主体依法履职或正常经营活动产生的风险，应由依法承担责任的一方负责。<br>
+            <strong>57.2</strong> 乙方作为国际货运代理人，负责组织、协调、安排、管理运输。除法律另有规定或双方另有书面约定外，乙方并不保证运输时间、运输路线、清关时间、查验概率、放行时间、目的港派送时间。</div>
+            <div class="en-block"><strong>57.1</strong> The Parties acknowledge that international logistics involves multiple independent parties, including but not limited to: Carriers, ports, terminals, customs, inspection and quarantine authorities, rail operators, airlines, warehousing companies, overseas agents and government regulators. Risks arising from the lawful performance of duties or normal business activities of the above parties during transport shall be borne by the party legally responsible.<br>
+            <strong>57.2</strong> As an international freight forwarder, Party B is responsible for organizing, coordinating, arranging and managing transport. Unless otherwise provided by law or agreed in writing by both Parties, Party B does not guarantee transport time, transport route, customs clearance time, inspection probability, release time or destination delivery time.</div>` },
+
+            { num: '第五十八条', numEn: 'Article 58', title: '海关及政府监管', titleEn: 'Customs and Government Regulation',
+                content: `<div class="zh">甲方理解并确认：任何国家海关、边境管理机构、农业检验机构、卫生检疫机关、市场监管机关、港口管理机关、税务机关及其他依法具有监管权限的机构，均有权依法对货物采取查验、X-Ray、开箱、抽样、实验室检测、扣留、检疫、熏蒸、风险评估、补充资料、退运、销毁、行政处罚等监管措施。上述措施属于政府依法履行监管职责，不应当然视为乙方违约。乙方应在合理范围内协助沟通、提供资料及协调处理，但不保证监管结果或处理时限。</div>
+            <div class="en-block">Party A understands and acknowledges that customs, border control, agricultural inspection, health and quarantine, market regulation, port management, tax authorities and other competent authorities in any country have the right under law to take regulatory measures such as inspection, X-Ray, container opening, sampling, laboratory testing, detention, quarantine, fumigation, risk assessment, requests for supplementary information, return, destruction and administrative penalties. Such measures are the lawful exercise of government regulatory duties and shall not automatically be deemed a breach by Party B. Party B shall, within a reasonable scope, assist in communication, provide information and coordinate resolution, but does not guarantee regulatory outcomes or timeframes.</div>` },
+
+            { num: '第五十九条', numEn: 'Article 59', title: '港口及运输风险', titleEn: 'Port and Transport Risks',
+                content: `<div class="zh">运输过程中，可能发生 Port Congestion、Blank Sailing、Vessel Roll-over、Equipment Shortage、Chassis Shortage、Container Shortage、Labour Strike、Terminal Closure、Route Diversion、Port Omission、Carrier Schedule Adjustment、Inland Rail Delay、Weather Delay 等行业正常经营风险。乙方应在知悉相关情况后合理通知甲方，并根据运输实际情况采取商业上合理的替代安排；因上述风险导致运输延误或成本增加的，双方应按照合同约定及实际责任原因合理承担相应费用。</div>
+            <div class="en-block">During transport, normal industry operational risks may occur, including but not limited to: Port Congestion, Blank Sailing, Vessel Roll-over, Equipment Shortage, Chassis Shortage, Container Shortage, Labour Strike, Terminal Closure, Route Diversion, Port Omission, Carrier Schedule Adjustment, Inland Rail Delay and Weather Delay. Party B shall, after becoming aware of such circumstances, provide reasonable notice to Party A and take commercially reasonable alternative arrangements based on the actual transport situation. Any delays or cost increases arising from the above risks shall be reasonably borne by the Parties in accordance with this Agreement and the actual cause of liability.</div>` },
+
+            { num: '第六十条', numEn: 'Article 60', title: '货物运输保险', titleEn: 'Cargo Insurance',
+                content: `<div class="zh">除双方另有书面约定外，乙方无义务自动为货物购买运输保险。甲方如需购买 Cargo Insurance、Institute Cargo Clauses (A/B/C)、War Risk、Strike Risk、General Average Guarantee 等保险，应在货物交运前以书面形式委托乙方办理，并支付相应保险费用。乙方可以代为安排保险，但保险合同关系由保险人与被保险人依据保险条款确定，乙方不保证保险公司一定赔付。</div>
+            <div class="en-block">Unless otherwise agreed in writing, Party B has no obligation to automatically arrange cargo insurance. If Party A wishes to purchase Cargo Insurance, Institute Cargo Clauses (A/B/C), War Risk, Strike Risk, General Average Guarantee or other insurance, it shall instruct Party B in writing prior to shipment and pay the applicable insurance premiums. Party B may arrange insurance on behalf of Party A, but the insurance contract relationship is between the insurer and the insured in accordance with the policy terms, and Party B does not guarantee that the insurer will pay.</div>` },
+
+            { num: '第六十一条', numEn: 'Article 61', title: '共同海损', titleEn: 'General Average',
+                content: `<div class="zh">如运输过程中发生 General Average（共同海损）、Salvage（海难救助）、共同费用分摊、共同保证金、共同担保、共同海损理算，甲方应依法承担其应承担部分。如乙方代为垫付，甲方应于收到通知后及时偿还。</div>
+            <div class="en-block">If General Average, Salvage, general expense contribution, general deposit, general security or general average adjustment occurs during transport, Party A shall bear its share in accordance with law. If Party B advances such amounts on Party A's behalf, Party A shall reimburse Party B promptly upon receipt of notice.</div>` },
+
+            { num: '第六十二条', numEn: 'Article 62', title: '不可抗力', titleEn: 'Force Majeure',
+                content: `<div class="zh">不可抗力系指不能预见、不能避免、不能克服且非任何一方过错造成的客观事件。包括但不限于：自然灾害、战争、武装冲突、恐怖袭击、重大公共卫生事件、政府禁令、国际制裁、港口关闭、航道封锁、空域关闭、全国性罢工、大规模网络攻击导致运输系统瘫痪、其他依法认定的不可抗力事件。发生不可抗力时，受影响一方应在合理期限内通知另一方，并提供能够合理证明事件发生及影响程度的材料。双方应本着诚信原则协商调整履行方式；在不可抗力持续期间，受影响方因该事件未能按期履行合同义务的，不承担相应违约责任，但应尽合理努力减少损失。</div>
+            <div class="en-block">Force Majeure means objective events that are unforeseeable, unavoidable, insurmountable and not caused by the fault of either Party, including but not limited to: natural disasters, war, armed conflict, terrorist attacks, major public health events, government prohibitions, international sanctions, port closures, blockade of shipping lanes, airspace closures, nationwide strikes, large-scale cyber attacks causing transport system paralysis, and other events recognized as force majeure under law. Upon the occurrence of Force Majeure, the affected Party shall notify the other Party within a reasonable period and provide materials reasonably evidencing the occurrence and impact of the event. The Parties shall negotiate in good faith to adjust performance; during the continuance of Force Majeure, the affected Party shall not be liable for breach due to failure to perform its contractual obligations on time, but shall use reasonable efforts to mitigate losses.</div>` },
+
+            { num: '第六十三条', numEn: 'Article 63', title: '运输障碍', titleEn: 'Hindrance',
+                content: `<div class="zh">如乙方在履行合同过程中，因非乙方原因发生运输障碍（Hindrance），包括但不限于：承运人停航、港口关闭、政府限制、战争风险、航线调整、国际制裁、安全风险、海关限制、运输工具无法继续履行，乙方有权根据运输安全及商业合理性：（一）调整运输路线；（二）更换承运人；（三）变更中转港；（四）变更运输方式；（五）暂停运输；（六）终止运输并在合理、安全地点交付或安排保管货物。因上述措施产生的合理费用，由依法应承担责任的一方承担；如乙方系为维护甲方利益采取紧急措施，其合理支出由甲方予以补偿。该条款与 FIATA Model Rules 关于 Hindrances（运输障碍）的处理原则保持一致。</div>
+            <div class="en-block">If, during the performance of this Agreement, Party B encounters a Hindrance not caused by Party B, including but not limited to: Carrier suspension, port closure, government restrictions, war risk, route adjustments, international sanctions, security risks, customs restrictions or inability of the means of transport to continue, Party B shall have the right, based on transport safety and commercial reasonableness, to: (i) adjust the transport route; (ii) change the Carrier; (iii) change the transshipment port; (iv) change the mode of transport; (v) suspend transport; (vi) terminate transport and deliver or arrange storage of the Goods at a reasonable and safe location. Reasonable costs arising from the above measures shall be borne by the party legally responsible; if Party B takes emergency measures in the best interests of Party A, the reasonable expenses shall be reimbursed by Party A. This clause is consistent with the FIATA Model Rules on Hindrances.</div>` },
+
+            // ---- 第七章 ----
+            { num: '第六十四条', numEn: 'Article 64', title: '合同成立', titleEn: 'Formation of Contract',
+                content: `<div class="zh"><strong>64.1</strong> 除双方另有书面约定外，甲方通过以下任一方式确认委托的，均视为双方已就相应物流服务达成合同：（一）签署运输合同；（二）签署运输委托书；（三）确认报价单；（四）发送订舱指令（Shipping Instruction）；（五）发送电子邮件确认；（六）通过微信、企业微信、WhatsApp、电子商务平台或双方约定的信息系统确认；（七）交付货物；（八）接受乙方提供的运输服务。<br>
+            <strong>64.2</strong> 合同成立后，双方均应按照合同约定履行各自义务。</div>
+            <div class="en-block"><strong>64.1</strong> Unless otherwise agreed in writing, Party A's confirmation of instruction by any of the following means shall constitute a contract for the corresponding logistics services: (i) signing a transport contract; (ii) signing a shipping instruction; (iii) confirming a quotation; (iv) sending a Shipping Instruction; (v) email confirmation; (vi) confirmation through WeChat, WeChat Work, WhatsApp, e-commerce platform or information system agreed by both Parties; (vii) delivery of the Goods; (viii) acceptance of Party B's transport services.<br>
+            <strong>64.2</strong> Upon formation of the contract, both Parties shall perform their respective obligations in accordance with this Agreement.</div>` },
+
+            { num: '第六十五条', numEn: 'Article 65', title: '电子通讯及电子证据', titleEn: 'Electronic Communication and Evidence',
+                content: `<div class="zh">双方确认：通过电子邮件、企业微信、微信、WhatsApp、EDI、客户系统、电子订舱平台、电子签名平台等形成的报价确认、订舱确认、放货指令、对账记录、费用确认、补充协议、运输指令、往来函件，均可作为双方履行合同及解决争议的有效证据，但法律明确要求采用特定形式的事项除外。任何一方变更联系方式，应及时书面通知对方；未通知造成的后果，由未通知方承担。</div>
+            <div class="en-block">The Parties confirm that quotation confirmations, booking confirmations, cargo release instructions, reconciliation records, charge confirmations, supplementary agreements, transport instructions and correspondence formed through email, WeChat Work, WeChat, WhatsApp, EDI, client systems, e-booking platforms, e-signature platforms, etc. may be used as valid evidence for contract performance and dispute resolution, except where the law expressly requires a specific form. If either Party changes its contact details, it shall promptly notify the other Party in writing; any consequences arising from failure to notify shall be borne by the non-notifying Party.</div>` },
+
+            { num: '第六十六条', numEn: 'Article 66', title: '合同变更', titleEn: 'Contract Amendment',
+                content: `<div class="zh">合同履行过程中，任何一方提出变更运输方式、运输路线、目的港、收货人、货物信息、费用安排或其他重要事项的，应经双方书面确认。因甲方提出变更导致增加的运输成本、仓储成本、港口费用、改单费用、退关费用或其他合理费用，由甲方承担。因法律法规、政府监管要求或运输实际情况必须调整服务内容的，乙方应及时通知甲方，并采取合理措施减少对甲方的不利影响。</div>
+            <div class="en-block">During the performance of this Agreement, any amendment to the mode of transport, route, port of destination, consignee, cargo information, charges or other material matters proposed by either Party shall be confirmed in writing by both Parties. Any increased transport costs, storage costs, port charges, amendment fees, cancellation fees or other reasonable costs arising from Party A's proposed amendment shall be borne by Party A. If service content must be adjusted due to laws, regulatory requirements or actual transport circumstances, Party B shall promptly notify Party A and take reasonable measures to reduce any adverse impact on Party A.</div>` },
+
+            { num: '第六十七条', numEn: 'Article 67', title: '合同终止', titleEn: 'Contract Termination',
+                content: `<div class="zh">发生下列情形之一的，合同可以终止：（一）双方协商一致；（二）合同目的已经实现；（三）合同依法解除；（四）不可抗力导致合同无法继续履行；（五）法律法规规定的其他情形。合同终止不影响双方在终止前已经产生的付款义务、赔偿责任、保密义务、索赔程序及争议解决条款的继续有效。</div>
+            <div class="en-block">This Agreement may be terminated in the following circumstances: (i) mutual agreement of both Parties; (ii) the purpose of this Agreement has been achieved; (iii) termination in accordance with law; (iv) Force Majeure renders performance impossible; (v) other circumstances provided by law. Termination shall not affect the continuing validity of payment obligations, liability for compensation, confidentiality obligations, claims procedures and dispute resolution clauses that arose prior to termination.</div>` },
+
+            { num: '第六十八条', numEn: 'Article 68', title: '持续有效条款', titleEn: 'Survival Clauses',
+                content: `<div class="zh">即使合同终止、解除或履行完毕，下列条款仍持续有效：保密义务、已发生费用的支付义务、责任限制条款、索赔程序、诉讼或仲裁条款、适用法律条款、数据保存义务、双方依法应继续履行的其他义务。</div>
+            <div class="en-block">Even if this Agreement is terminated, rescinded or fully performed, the following clauses shall remain in effect: confidentiality obligations, payment obligations for incurred charges, liability limitation clauses, claims procedures, litigation or arbitration clauses, governing law clauses, data retention obligations and other obligations that the Parties are required by law to continue performing.</div>` },
+
+            { num: '第六十九条', numEn: 'Article 69', title: '部分无效', titleEn: 'Severability',
+                content: `<div class="zh">如本合同任何条款因法律、行政法规、司法解释、国际公约或有权机关裁决被认定无效、不可执行或部分无效，不影响本合同其他条款的合法性及继续履行。双方应本着诚信原则，以合法且最接近原商业目的的条款替代无效条款。这一做法也是国际标准交易条件中常见的可分割条款（Severability Clause）。</div>
+            <div class="en-block">If any provision of this Agreement is held to be invalid, unenforceable or partially invalid by operation of law, administrative regulations, judicial interpretations, international conventions or decisions of competent authorities, the validity and continuing performance of the remaining provisions shall not be affected. The Parties shall, in good faith, replace the invalid provision with a lawful provision that most closely achieves the original commercial purpose. This is also a common Severability Clause in international standard trading conditions.</div>` },
+
+            { num: '第七十条', numEn: 'Article 70', title: '权利放弃', titleEn: 'Waiver',
+                content: `<div class="zh">任何一方未及时或未行使本合同项下任何权利，不应视为放弃该项权利，也不影响其日后继续行使该项权利。任何权利放弃均应以书面形式作出。</div>
+            <div class="en-block">Any failure or delay by either Party to exercise any right under this Agreement shall not be deemed a waiver of such right, nor shall it affect the further exercise of such right thereafter. Any waiver of rights shall be made in writing.</div>` },
+
+            { num: '第七十一条', numEn: 'Article 71', title: '完整协议', titleEn: 'Entire Agreement',
+                content: `<div class="zh">本合同及双方确认的报价单、委托书、补充协议、服务确认函、费用确认书、运输单证共同构成双方关于本次物流服务的完整协议。如上述文件内容不一致，原则上按以下顺序确定：1. 双方签署的补充协议；2. 本合同；3. 双方确认的报价及费用确认文件；4. 运输委托书或订舱确认；5. 其他书面确认文件。</div>
+            <div class="en-block">This Agreement together with the Quotation, Booking Note, Supplementary Agreement, Service Confirmation Letter, Charge Confirmation and transport documents confirmed by both Parties constitute the entire agreement between the Parties with respect to the logistics services hereunder. In the event of any inconsistency among the above documents, the following order shall prevail in principle: 1. Supplementary Agreement signed by both Parties; 2. This Agreement; 3. Quotation and charge confirmation documents confirmed by both Parties; 4. Shipping Instruction or Booking Confirmation; 5. Other written confirmations.</div>` },
+
+            { num: '第七十二条', numEn: 'Article 72', title: '合同语言', titleEn: 'Contract Language',
+                content: `<div class="zh">本合同采用中英文对照版本。双方确认，两种文本具有同等参考价值；如因翻译差异产生理解不一致，应以双方明确约定的合同解释原则及适用法律进行解释；如双方约定以某一语言版本为准，则从其约定。</div>
+            <div class="en-block">This Agreement is executed in a bilingual Chinese-English version. The Parties confirm that both texts are of equal reference value; in the event of any inconsistency in interpretation due to translation differences, the contract interpretation principles expressly agreed by the Parties and applicable law shall govern; if the Parties agree that one language version shall prevail, such agreement shall be followed.</div>` },
+
+            // ---- 第八章 ----
+            { num: '第七十三条', numEn: 'Article 73', title: '适用法律', titleEn: 'Governing Law',
+                content: `<div class="zh">除双方另有书面约定外，本合同的订立、履行、解释、变更、终止及争议解决，均适用中华人民共和国法律。如运输涉及国际公约、国际运输规则或目的国强制性法律规定，应优先适用依法具有强制效力的法律规范；对于本合同未约定事项，可参照国际货运代理行业惯例及双方确认的标准交易条件解释。FIATA Model Rules 本身也强调，其规则不得排除任何具有强制适用效力的法律。</div>
+            <div class="en-block">Unless otherwise agreed in writing, the formation, performance, interpretation, amendment, termination and dispute resolution of this Agreement shall be governed by the laws of the People's Republic of China. If the transport involves international conventions, international transport rules or mandatory laws of the destination country, the legally mandatory provisions shall prevail. For matters not provided for in this Agreement, reference may be made to international freight forwarding industry practices and the standard trading conditions confirmed by both Parties. The FIATA Model Rules themselves also emphasize that they shall not exclude any law of mandatory application.</div>` },
+
+            { num: '第七十四条', numEn: 'Article 74', title: '友好协商', titleEn: 'Friendly Consultation',
+                content: `<div class="zh">因本合同发生任何争议，双方应首先本着诚信、合作、商业合理、降低损失、持续合作原则，通过友好协商解决。任何一方均应积极配合提供与争议有关的运输资料及合理说明。</div>
+            <div class="en-block">Any dispute arising out of this Agreement shall first be settled through friendly consultation between the Parties in accordance with the principles of good faith, cooperation, commercial reasonableness, loss mitigation and continued cooperation. Each Party shall actively cooperate in providing transport information and reasonable explanations relating to the dispute.</div>` },
+
+            { num: '第七十五条', numEn: 'Article 75', title: '争议解决', titleEn: 'Dispute Resolution',
+                content: `<div class="zh">如协商未能解决争议，双方可根据合同约定提交有管辖权的人民法院诉讼解决，或者经双方书面一致同意提交仲裁机构仲裁解决。如双方选择仲裁，应在合同中明确仲裁机构及仲裁地点。</div>
+            <div class="en-block">If the dispute cannot be resolved through consultation, the Parties may submit it to the competent People's Court for litigation in accordance with the contract, or, with the mutual written consent of both Parties, submit it to an arbitration institution for arbitration. If the Parties choose arbitration, the arbitration institution and place of arbitration shall be specified in the contract.</div>` },
+
+            { num: '第七十六条', numEn: 'Article 76', title: '举证责任', titleEn: 'Burden of Proof',
+                content: `<div class="zh">主张权利的一方，应依法承担相应举证责任。电子邮件、EDI、微信、WhatsApp、企业微信、运输系统、GPS、船公司网站记录、港口记录、海关记录、银行付款记录、电子签名、电子发票均可依法作为证据。</div>
+            <div class="en-block">The party asserting a right shall bear the corresponding burden of proof in accordance with law. Emails, EDI, WeChat, WhatsApp, WeChat Work, transport systems, GPS, shipping company website records, port records, customs records, bank payment records, electronic signatures and electronic invoices may all be used as evidence in accordance with law.</div>` },
+
+            { num: '第七十七条', numEn: 'Article 77', title: '通知', titleEn: 'Notices',
+                content: `<div class="zh">双方之间所有通知，均可以电子邮件、企业微信、微信、WhatsApp、EMS、快递、挂号信、电子签名系统、客户管理系统发送。通知发送至双方最后确认的联系方式后，原则上即视为已经送达；如法律另有规定，则依照法律规定执行。</div>
+            <div class="en-block">All notices between the Parties may be sent by email, WeChat Work, WeChat, WhatsApp, EMS, courier, registered mail, electronic signature system or client management system. Notices sent to the last confirmed contact details of the Parties shall, in principle, be deemed duly delivered; if the law provides otherwise, such legal provisions shall apply.</div>` },
+
+            { num: '第七十八条', numEn: 'Article 78', title: '数据保护', titleEn: 'Data Protection',
+                content: `<div class="zh">双方应依法保护客户信息、商业秘密、运输数据、报价、合同资料、供应链数据、个人信息。乙方可在履行运输合同所必要范围内，向船公司、航空公司、海外代理、仓库、保险公司、海关、政府机关提供必要资料。除此之外，未经对方书面同意，不得向第三方披露。</div>
+            <div class="en-block">Both Parties shall protect client information, trade secrets, transport data, quotations, contract materials, supply chain data and personal information in accordance with law. Party B may, to the extent necessary for the performance of the transport contract, provide necessary information to shipping companies, airlines, overseas agents, warehouses, insurance companies, customs and government authorities. Other than as aforesaid, neither Party shall disclose such information to third parties without the prior written consent of the other Party.</div>` },
+
+            { num: '第七十九条', numEn: 'Article 79', title: '合同解释', titleEn: 'Contract Interpretation',
+                content: `<div class="zh">本合同标题仅为阅读方便，不影响条款解释。合同应按照商业目的、诚信原则、国际物流行业惯例、双方真实意思表示进行整体解释。如部分条款存在不同理解，应作有利于维持合同继续履行及实现合同商业目的的解释。</div>
+            <div class="en-block">The headings in this Agreement are for convenience only and shall not affect the interpretation of any provision. This Agreement shall be interpreted as a whole in accordance with its commercial purpose, the principle of good faith, international logistics industry practices and the true intention of the Parties. If any provision is susceptible to different interpretations, it shall be interpreted in a manner that favors the continued performance of this Agreement and the achievement of its commercial purpose.</div>` },
+
+            { num: '第八十条', numEn: 'Article 80', title: '完整协议', titleEn: 'Entire Agreement',
+                content: `<div class="zh">本合同连同报价单、Booking Confirmation、Invoice、Debit Note、补充协议、服务确认函、双方确认邮件共同构成双方关于本次物流服务的完整协议。双方此前就同一事项所作出的口头承诺、沟通记录或其他安排，如与本合同不一致，以本合同及双方后续书面确认内容为准。</div>
+            <div class="en-block">This Agreement, together with the Quotation, Booking Confirmation, Invoice, Debit Note, Supplementary Agreement, Service Confirmation Letter and confirmed emails, constitutes the entire agreement between the Parties with respect to the logistics services. Any oral promises, communications or other arrangements previously made by the Parties with respect to the same subject matter, if inconsistent with this Agreement, shall be superseded by this Agreement and the contents subsequently confirmed in writing by both Parties.</div>` },
+
+            { num: '第八十一条', numEn: 'Article 81', title: '合同生效', titleEn: 'Effectiveness',
+                content: `<div class="zh">本合同自双方签字盖章之日起生效；或者双方确认委托、开始履行运输服务、接受报价、交付货物、支付费用、电子确认运输委托之日起生效。本合同可采用纸质签署、电子签署或双方认可的其他电子确认方式订立。</div>
+            <div class="en-block">This Agreement shall become effective from the date of signing and sealing by both Parties; or from the date of Party A's confirmation of instruction, commencement of transport services, acceptance of quotation, delivery of Goods, payment of charges or electronic confirmation of shipping instruction. This Agreement may be executed by paper signing, electronic signing or other electronic confirmation methods agreed by both Parties.</div>` },
+
+            { num: '第八十二条', numEn: 'Article 82', title: '合同文本', titleEn: 'Contract Versions',
+                content: `<div class="zh">本合同采用中文、英文、中英文对照版本。双方确认，各文本具有同等参考价值。如双方另有约定以某一语言版本为准，从其约定。</div>
+            <div class="en-block">This Agreement is executed in Chinese, English and bilingual Chinese-English versions. The Parties confirm that all versions are of equal reference value. If the Parties otherwise agree that one language version shall prevail, such agreement shall be followed.</div>` },
+
+            { num: '第八十三条', numEn: 'Article 83', title: '附件效力', titleEn: 'Effect of Annexes',
+                content: `<div class="zh">以下文件为本合同组成部分，与本合同具有同等法律效力：Quotation、Booking Confirmation、Shipping Instruction、Commercial Invoice、Packing List、House Bill of Lading、Sea Waybill、Delivery Order、Debit Note、Supplementary Agreement、双方确认邮件、双方确认电子文件。</div>
+            <div class="en-block">The following documents form an integral part of this Agreement and have the same legal effect: Quotation, Booking Confirmation, Shipping Instruction, Commercial Invoice, Packing List, House Bill of Lading, Sea Waybill, Delivery Order, Debit Note, Supplementary Agreement, confirmed emails and confirmed electronic documents.</div>` }
+        ];
+
+        // =============================================================
+        //  2. 渲染合同正文
+        // =============================================================
+        function renderContract() {
+            const container = document.getElementById('contractBody');
+            let html = '';
+
+            // 分组：按章节
+            const chapters = [
+                { label: '第一章', labelEn: 'CHAPTER 1', range: [0, 4] },
+                { label: '第二章', labelEn: 'CHAPTER 2', range: [5, 14] },
+                { label: '第三章', labelEn: 'CHAPTER 3', range: [15, 33] },
+                { label: '第四章', labelEn: 'CHAPTER 4', range: [34, 43] },
+                { label: '第五章', labelEn: 'CHAPTER 5', range: [44, 53] },
+                { label: '第六章', labelEn: 'CHAPTER 6', range: [54, 61] },
+                { label: '第七章', labelEn: 'CHAPTER 7', range: [62, 71] },
+                { label: '第八章', labelEn: 'CHAPTER 8', range: [72, 82] }
+            ];
+
+            // 章节标题映射（用于显示）
+            const chapterTitles = {
+                '第一章': '合同首页、定义、合同成立及服务范围',
+                '第二章': '委托人（甲方）的权利与义务',
+                '第三章': '货运代理人的义务、服务标准及权利',
+                '第四章': '费用、付款、报价及留置权',
+                '第五章': '责任限制、赔偿及索赔',
+                '第六章': '运输风险、保险、政府监管及不可抗力',
+                '第七章': '合同履行、变更、终止及法律效力',
+                '第八章': '适用法律、争议解决及其他条款'
+            };
+            const chapterTitlesEn = {
+                '第一章': 'Definitions, Formation of Contract & Scope of Services',
+                '第二章': 'Rights and Obligations of the Principal (Shipper)',
+                '第三章': 'Duties, Standard of Services and Rights of the Freight Forwarder',
+                '第四章': 'Charges, Payment, Quotations and Lien',
+                '第五章': 'Liability, Compensation and Claims',
+                '第六章': 'Operational Risks, Insurance, Government Actions and Force Majeure',
+                '第七章': 'Contract Performance, Amendment, Termination and Legal Effect',
+                '第八章': 'Governing Law, Dispute Resolution and Miscellaneous'
+            };
+
+            chapters.forEach((ch, ci) => {
+                const chLabel = ch.label;
+                const chLabelEn = ch.labelEn;
+                const titleZh = chapterTitles[chLabel] || '';
+                const titleEn = chapterTitlesEn[chLabel] || '';
+
+                // 章节头
+                html += `<div class="chapter">
+                    <div class="ch-title">
+                        ${chLabel} · ${chLabelEn}
+                        <span class="en">${titleEn}</span>
+                    </div>
+                    <div class="ch-sub">${titleZh}</div>
+                </div>`;
+
+                // 条款
+                for (let i = ch.range[0]; i <= ch.range[1] && i < clausesData.length; i++) {
+                    const c = clausesData[i];
+                    html += `<div class="clause">
+                        <div class="clause-head">
+                            ${c.num} ${c.numEn} · ${c.title}
+                            <span class="en">${c.titleEn}</span>
+                        </div>
+                        <div class="clause-body">
+                            ${c.content}
+                        </div>
+                    </div>`;
+                }
+            });
+
+            container.innerHTML = html;
+        }
+
+        // =============================================================
+        //  3. 导出功能
+        // =============================================================
+
+        // 3.1 导出 PDF（使用 html2pdf）
+        function exportPDF() {
+            const element = document.getElementById('contractContainer');
+            const toolbar = document.getElementById('toolbar');
+            toolbar.style.display = 'none';
+
+            const opt = {
+                margin: [0.6, 0.6, 0.6, 0.6],
+                filename: '国际货运代理服务协议_GV-GTC_V1.0.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    letterRendering: true,
+                    useCORS: true,
+                    logging: false
+                },
+                jsPDF: {
+                    unit: 'in',
+                    format: 'a4',
+                    orientation: 'portrait'
+                },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                toolbar.style.display = 'flex';
+            }).catch(() => {
+                toolbar.style.display = 'flex';
+                alert('PDF 导出失败，请使用 "打印" 功能并选择 "另存为 PDF"。');
+            });
+        }
+
+        // 3.2 导出 Word（生成 .doc 文件）
+        function exportWord() {
+            // 获取合同内容，同时保留签名输入框的值
+            const container = document.getElementById('contractContainer');
+            const clone = container.cloneNode(true);
+
+            // 处理所有输入框：将值写入文本
+            const inputs = clone.querySelectorAll('.sig-input');
+            inputs.forEach(inp => {
+                const val = inp.value.trim() || inp.placeholder || '________________';
+                const span = document.createElement('span');
+                span.style.textDecoration = 'underline';
+                span.style.fontWeight = '500';
+                span.textContent = val;
+                inp.parentNode.replaceChild(span, inp);
+            });
+
+            // 构建完整的 HTML 文档用于 Word 导出
+            const styles = document.querySelector('style').innerHTML;
+            const content = clone.innerHTML;
+
+            const fullHtml = `<!DOCTYPE html>
+        <html>
+        <head><meta charset="UTF-8"><title>国际货运代理服务协议</title>
+        <style>${styles}</style>
+        <style>
+            body { background: #fff; padding: 30px; font-family: 'Times New Roman','宋体',serif; }
+            .contract-wrapper { max-width: 1200px; margin: 0 auto; padding: 30px 40px; box-shadow: none; }
+            .no-print { display: none !important; }
+            .sig-input { border-bottom: 1px solid #000; background: transparent; }
+            .toolbar { display: none !important; }
+            .signature-section .sig-input { border-bottom: 1px solid #000; }
+        </style>
+        </head>
+        <body>
+            ${content}
+        </body>
+        </html>`;
+
+            const blob = new Blob([fullHtml], { type: 'application/msword;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = '国际货运代理服务协议_GV-GTC_V1.0.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+        }
+
+        // =============================================================
+        //  4. 初始化
+        // =============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            renderContract();
+
+            // 在输入框按回车时自动跳转
+            document.querySelectorAll('.sig-input').forEach((inp, idx, arr) => {
+                inp.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const next = arr[idx + 1];
+                        if (next) next.focus();
+                    }
+                });
+            });
+        });
+
+        // 暴露全局函数供 HTML onclick 调用
+        window.exportPDF = exportPDF;
+        window.exportWord = exportWord;
+    </script>
+</body>
+</html>
